@@ -1,4 +1,4 @@
-package dev.archiver.core
+package dev.valabhi.core
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json

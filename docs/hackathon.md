@@ -1,11 +1,11 @@
-# Archiver for Android: hackathon edition
+# Valabhi for Android: hackathon edition
 
 Built for the Open Initiative track of the Sarvam Year-End Hackathon (ends 12 AM IST, 30 December 2026).
 It borrows the principles of `product.md` but is a different product: one phone, no station.
 
 It is for small libraries, trusts, municipal offices and local archives; family papers are a second use.
 
-Photograph or import any Indian document. Archiver keeps the scan, reads it with Sarvam
+Photograph or import any Indian document. Valabhi keeps the scan, reads it with Sarvam
 Document AI, translates it to English, optionally reads it aloud with Bulbul, and exports a
 folder that makes sense without the app.
 

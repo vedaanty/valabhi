@@ -1,4 +1,4 @@
-package dev.archiver.core
+package dev.valabhi.core
 
 object Text {
     private val rowRe = Regex("<tr[^>]*>(.*?)</tr>", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))

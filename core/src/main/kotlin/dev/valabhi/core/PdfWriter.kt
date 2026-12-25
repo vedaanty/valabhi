@@ -1,4 +1,4 @@
-package dev.archiver.core
+package dev.valabhi.core
 
 import java.io.ByteArrayOutputStream
 import java.io.Closeable
@@ -25,7 +25,7 @@ class PdfWriter(out: OutputStream, title: String, author: String, language: Stri
     init {
         raw("%PDF-1.7\n%âãÏÓ\n")
         obj(1, "<< /Type /Catalog /Pages 2 0 R /Lang ${string(language)} /ViewerPreferences << /DisplayDocTitle true >> >>")
-        obj(3, "<< /Title ${string(title)} /Author ${string(author)} /Producer ${string("Archiver")} >>")
+        obj(3, "<< /Title ${string(title)} /Author ${string(author)} /Producer ${string("Valabhi")} >>")
         obj(4, "<< /Type /Font /Subtype /Type0 /BaseFont /GlyphLessFont /Encoding /Identity-H /DescendantFonts [5 0 R] /ToUnicode 6 0 R >>")
         obj(5, "<< /Type /Font /Subtype /CIDFontType2 /BaseFont /GlyphLessFont /CIDToGIDMap 7 0 R /DW 500 " +
             "/CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor 8 0 R >>")

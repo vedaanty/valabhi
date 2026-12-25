@@ -1,4 +1,4 @@
-package dev.archiver.core
+package dev.valabhi.core
 
 import java.io.File
 import java.io.IOException
@@ -48,7 +48,7 @@ interface SarvamApi {
     suspend fun speak(text: String, language: Language, pace: Float = 1f): ByteArray
 }
 
-/** Client for the four Sarvam endpoints Archiver uses. [apiKey] is read for every call and never logged. */
+/** Client for the four Sarvam endpoints Valabhi uses. [apiKey] is read for every call and never logged. */
 class SarvamClient(
     private val baseUrl: String = "https://api.sarvam.ai",
     private val translatePerMinute: Int = 55,
@@ -127,7 +127,7 @@ class SarvamClient(
     private inline fun <reified T> decode(body: String): T =
         try { json.decodeFromString<T>(body) } catch (_: IllegalArgumentException) { throw unexpected() }
 
-    private fun unexpected() = SarvamException(SarvamException.Kind.SERVER, "Sarvam sent a reply Archiver does not understand.")
+    private fun unexpected() = SarvamException(SarvamException.Kind.SERVER, "Sarvam sent a reply Valabhi does not understand.")
 
     private suspend fun call(build: Request.Builder.() -> Unit): String {
         val key = apiKey().trim()
@@ -149,7 +149,7 @@ class SarvamClient(
             throw when {
                 code == 401 || code == 403 -> SarvamException(SarvamException.Kind.BAD_KEY, "Sarvam did not accept the API key.")
                 code == 402 -> SarvamException(SarvamException.Kind.NO_CREDITS, "Your Sarvam account is out of credits.")
-                code == 429 -> SarvamException(SarvamException.Kind.BUSY, "Sarvam is limiting requests. Archiver will try again.")
+                code == 429 -> SarvamException(SarvamException.Kind.BUSY, "Sarvam is limiting requests. Valabhi will try again.")
                 code >= 500 -> SarvamException(SarvamException.Kind.SERVER, "Sarvam had a problem ($code).")
                 else -> SarvamException(SarvamException.Kind.REJECTED, message ?: "Sarvam refused the request ($code).")
             }

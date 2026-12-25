@@ -1,4 +1,4 @@
-# Plan: Archiver for Android (Sarvam Year-End Hackathon)
+# Plan: Valabhi for Android (Sarvam Year-End Hackathon)
 
 - [ ] 1. Core prototype: Sarvam client, item folders, pipeline, searchable PDF, BagIt export (ADR 1-3)
   - [ ] Fix review blockers: retry after a lost submit reply; keep paid translations when interrupted;

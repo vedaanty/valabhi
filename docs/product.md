@@ -1,11 +1,11 @@
-# Archiver (name to be decided)
+# Valabhi (the wider idea)
 
 Draft of 2026-12-15. Not yet approved.
 
 ## What it is for
 
 Organizations with little money hold vast paper records: books, periodicals, registers, files.
-Archiver lets them turn that paper into a searchable digital archive using a cheap Android
+Valabhi lets them turn that paper into a searchable digital archive using a cheap Android
 phone on a simple stand, a foot pedal, and one ordinary computer. It is open source, and anyone
 can run it without paying for a service or depending on the internet.
 

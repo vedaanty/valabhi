@@ -1,4 +1,4 @@
-package dev.archiver.core
+package dev.valabhi.core
 
 import java.awt.image.BufferedImage
 import java.io.ByteArrayInputStream
@@ -17,7 +17,7 @@ import mockwebserver3.*
 fun jpeg(w: Int = 600, h: Int = 800, type: Int = BufferedImage.TYPE_INT_RGB): ByteArray =
     ByteArrayOutputStream().also { ImageIO.write(BufferedImage(w, h, type), "jpg", it) }.toByteArray()
 
-fun tempDir(): File = Files.createTempDirectory("archiver").toFile().also { it.deleteOnExit() }
+fun tempDir(): File = Files.createTempDirectory("valabhi").toFile().also { it.deleteOnExit() }
 
 fun Store.sample(pages: Int = 1, language: Language = Language.HINDI, title: String = "नगर गज़ट 1931") =
     create(title, language, ContentType.PRINTED, TranslationStyle.FAITHFUL, List(pages) { NewPage(600, 800) { ByteArrayInputStream(jpeg()) } })

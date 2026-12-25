@@ -1,4 +1,4 @@
-package dev.archiver.core
+package dev.valabhi.core
 
 import java.io.File
 import java.io.OutputStream
@@ -65,7 +65,7 @@ class Exporter(private val store: Store, private val today: () -> String = { Loc
             tag("bagit.txt", "BagIt-Version: 1.0\nTag-File-Character-Encoding: UTF-8\n")
             tag("bag-info.txt", buildString {
                 append("Bagging-Date: ${today()}\nPayload-Oxum: $octets.$files\nExternal-Identifier: ${item.id}\n")
-                append("External-Description: ${oneLine(item.title)}\nBag-Software-Agent: Archiver\n")
+                append("External-Description: ${oneLine(item.title)}\nBag-Software-Agent: Valabhi\n")
             })
             tag("manifest-sha256.txt", manifest.toString())
             entry("tagmanifest-sha256.txt", StringBuilder()) { it.write(tags.toString().toByteArray()) }

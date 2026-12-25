@@ -1,4 +1,4 @@
-package dev.archiver.core
+package dev.valabhi.core
 
 import java.io.File
 import java.io.IOException
