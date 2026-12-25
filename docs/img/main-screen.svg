@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1440" font-family="Noto Sans">
+<rect width="720" height="1440" fill="#f6f0e4"/>
+<text x="40" y="112" font-size="52" font-weight="700" fill="#2b2620">Archiver</text>
+<g stroke="#2b2620" stroke-width="5" stroke-linecap="round"><path d="M636 82H680M636 97H680M636 112H680"/></g>
+<rect x="40" y="152" width="640" height="88" rx="44" fill="#fffdf8" stroke="#d9cfbd" stroke-width="2"/>
+<g stroke="#6b6256" stroke-width="5" fill="none" stroke-linecap="round"><circle cx="86" cy="192" r="14"/><path d="M97 203L108 214"/></g>
+<text x="128" y="206" font-size="28" fill="#6b6256">Search every page</text>
+<text x="40" y="298" font-size="26" fill="#6b6256">4 records, 91 pages saved</text>
+<rect x="40" y="326" width="640" height="190" rx="24" fill="#fffdf8" stroke="#d9cfbd" stroke-width="2"/>
+<rect x="64" y="350" width="106" height="142" rx="6" fill="#efe3c8" stroke="#b9a67e" stroke-width="2"/><rect x="78" y="368" width="78" height="5" fill="#a08c64"/><rect x="78" y="384" width="70" height="5" fill="#a08c64"/><rect x="78" y="400" width="76" height="5" fill="#a08c64"/><rect x="78" y="416" width="60" height="5" fill="#a08c64"/><rect x="78" y="432" width="78" height="5" fill="#a08c64"/><rect x="78" y="448" width="72" height="5" fill="#a08c64"/><rect x="78" y="464" width="40" height="5" fill="#a08c64"/>
+<text x="196" y="392" font-size="32" font-weight="700" fill="#2b2620">Municipal Gazette 1931</text><text x="196" y="432" font-size="25" fill="#6b6256">Marathi, 48 pages</text>
+<text x="196" y="476" font-size="25" font-weight="600" fill="#2f6b45">Ready</text>
+<rect x="40" y="536" width="640" height="190" rx="24" fill="#fffdf8" stroke="#d9cfbd" stroke-width="2"/>
+<rect x="64" y="560" width="106" height="142" rx="6" fill="#efe3c8" stroke="#b9a67e" stroke-width="2"/><rect x="78" y="578" width="78" height="5" fill="#a08c64"/><rect x="78" y="594" width="70" height="5" fill="#a08c64"/><rect x="78" y="610" width="76" height="5" fill="#a08c64"/><rect x="78" y="626" width="60" height="5" fill="#a08c64"/><rect x="78" y="642" width="78" height="5" fill="#a08c64"/><rect x="78" y="658" width="72" height="5" fill="#a08c64"/><rect x="78" y="674" width="40" height="5" fill="#a08c64"/>
+<text x="196" y="602" font-size="32" font-weight="700" fill="#2b2620">Library Register</text><text x="196" y="642" font-size="25" fill="#6b6256">Hindi, 20 pages</text>
+<text x="196" y="686" font-size="25" font-weight="600" fill="#8a4b12">Reading page 12 of 20</text>
+<rect x="40" y="746" width="640" height="190" rx="24" fill="#fffdf8" stroke="#d9cfbd" stroke-width="2"/>
+<rect x="64" y="770" width="106" height="142" rx="6" fill="#efe3c8" stroke="#b9a67e" stroke-width="2"/><rect x="78" y="788" width="78" height="5" fill="#a08c64"/><rect x="78" y="804" width="70" height="5" fill="#a08c64"/><rect x="78" y="820" width="76" height="5" fill="#a08c64"/><rect x="78" y="836" width="60" height="5" fill="#a08c64"/><rect x="78" y="852" width="78" height="5" fill="#a08c64"/><rect x="78" y="868" width="72" height="5" fill="#a08c64"/><rect x="78" y="884" width="40" height="5" fill="#a08c64"/>
+<text x="196" y="812" font-size="32" font-weight="700" fill="#2b2620">Village School Letters</text><text x="196" y="852" font-size="25" fill="#6b6256">Tamil, 15 pages</text>
+<text x="196" y="896" font-size="25" font-weight="600" fill="#8a4b12">Check catalogue entry</text>
+<rect x="40" y="956" width="640" height="190" rx="24" fill="#fffdf8" stroke="#d9cfbd" stroke-width="2"/>
+<rect x="64" y="980" width="106" height="142" rx="6" fill="#efe3c8" stroke="#b9a67e" stroke-width="2"/><rect x="78" y="998" width="78" height="5" fill="#a08c64"/><rect x="78" y="1014" width="70" height="5" fill="#a08c64"/><rect x="78" y="1030" width="76" height="5" fill="#a08c64"/><rect x="78" y="1046" width="60" height="5" fill="#a08c64"/><rect x="78" y="1062" width="78" height="5" fill="#a08c64"/><rect x="78" y="1078" width="72" height="5" fill="#a08c64"/><rect x="78" y="1094" width="40" height="5" fill="#a08c64"/>
+<text x="196" y="1022" font-size="32" font-weight="700" fill="#2b2620">Temple Trust Accounts</text><text x="196" y="1062" font-size="25" fill="#6b6256">Kannada, 8 pages</text>
+<text x="196" y="1106" font-size="25" font-weight="600" fill="#2f6b45">Ready</text>
+<rect x="130" y="1244" width="460" height="112" rx="56" fill="#7a2e1d"/>
+<text x="360" y="1312" font-size="36" font-weight="700" fill="#fff" text-anchor="middle">Scan a record</text></svg>
