@@ -32,7 +32,9 @@ import com.google.mlkit.vision.documentscanner.GmsDocumentScanning
 import com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult
 import java.io.File
 import java.io.IOException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -93,7 +95,7 @@ private fun Screens(archive: Archive) {
             }
             composable("new") {
                 NewRecordScreen(incoming.map(::File), back = { nav.popBackStack() }) { title, language, type, style ->
-                    val item = archive.store.create(title, language, type, style, Pages.newPages(incoming.map(::File)))
+                    val item = withContext(Dispatchers.IO) { archive.store.create(title, language, type, style, Pages.newPages(incoming.map(::File))) }
                     context.app.enqueue(item.id)
                     nav.navigate("record/${item.id}?page=1") { popUpTo("home") }
                 }

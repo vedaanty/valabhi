@@ -56,7 +56,9 @@ class Pipeline(
     /** Called when retries are exhausted, so an item never sits in "reading" for ever. */
     fun giveUp(id: String) {
         val item = store.get(id) ?: return
-        if (item.status != Status.READY && item.status != Status.FAILED) fail(id, item.run, "Could not reach Sarvam. Check the connection and try again.")
+        val finished = item.pagesRead == item.pages.size && (!item.needsEnglish || item.translatedPages == item.pages.size)
+        if (finished) store.updateRun(id, item.run, "Read and ready, without a catalogue draft") { it.copy(status = Status.READY, error = null) }
+        else if (item.status != Status.READY && item.status != Status.FAILED) fail(id, item.run, "Could not reach Sarvam. Check the connection and try again.")
     }
 
     private fun fail(id: String, run: Int, why: String): Outcome {
@@ -112,10 +114,14 @@ class Pipeline(
     private fun zip(item: Item, batch: Batch): File {
         val file = File(temp.apply { mkdirs() }, "${item.id}-${batch.first}.zip")
         ZipOutputStream(file.outputStream().buffered()).use { zip ->
-            zip.setLevel(0) // JPEGs do not shrink
+            zip.setMethod(ZipOutputStream.STORED) // JPEGs do not shrink, and the server can check plain bytes
             for (n in batch.first until batch.first + batch.count) {
                 val page = item.pages[n - 1]
-                zip.putNextEntry(ZipEntry(page.image.substringAfterLast('/')).apply { time = FIXED_TIME })
+                zip.putNextEntry(ZipEntry(page.image.substringAfterLast('/')).apply {
+                    val image = store.pageFile(item.id, page)
+                    time = FIXED_TIME; size = image.length()
+                    crc = java.util.zip.CRC32().also { sum -> image.inputStream().use { i -> val b = ByteArray(1 shl 16); while (true) { val r = i.read(b); if (r < 0) break; sum.update(b, 0, r) } } }.value
+                })
                 store.pageFile(item.id, page).inputStream().use { it.copyTo(zip) }
                 zip.closeEntry()
             }
@@ -228,7 +234,9 @@ class Pipeline(
                 if (e.kind == SarvamException.Kind.REJECTED) "" else throw e
             } else ""
             val lines = reply.lines().map { it.trim() }
-            if (lines.size == g.size && lines.none { it.isEmpty() }) g.zip(lines).toMap(out)
+            if (lines.size == g.size && lines.none { it.isEmpty() } &&
+                // A number that moved to another line means the lines no longer match up.
+                g.zip(lines).all { (from, to) -> Text.numbers(from).all { it in Text.numbers(to) || it.length < 2 } }) g.zip(lines).toMap(out)
             else g.forEach { cell ->
                 // An abbreviation the translator refuses stays as printed; it must not cost the rest of the table.
                 try { out[cell] = passage(cell, item, memory) } catch (e: SarvamException) { if (e.kind != SarvamException.Kind.REJECTED) throw e }
@@ -242,9 +250,7 @@ class Pipeline(
         val item = store.get(id) ?: throw Superseded()
         if (item.draft != null || item.catalogued) return
         val pages = item.pages.mapNotNull { store.text(id, it.number) }
-        val draft = try { Cataloguer(api).draft(item, pages) } catch (e: SarvamException) {
-            if (e.kind == SarvamException.Kind.REJECTED) null else throw e
-        } ?: return
+        val draft = try { Cataloguer(api).draft(item, pages) } catch (_: SarvamException) { null } ?: return
         change(id, run, "Catalogue entry drafted by Sarvam 105B") { it.copy(draft = draft) }
     }
 

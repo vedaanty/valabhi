@@ -47,7 +47,7 @@ class FakeApi : SarvamApi {
     override suspend fun parseResults(jobId: String) = results(zips[jobId.removePrefix("job").toInt() - 1].size)
     override suspend fun translate(text: String, from: Language, style: TranslationStyle): String { translated++; return onTranslate(text) }
     var asked = 0; var answer = "{}"; var speakDelay = 0L; var submitError: (() -> Unit)? = null
-    override suspend fun ask(system: String, user: String, schema: kotlinx.serialization.json.JsonObject, temperature: Double): String { asked++; return answer }
+    override suspend fun ask(system: String, user: String, schema: kotlinx.serialization.json.JsonObject, temperature: Double): String { asked++; if (answer == "FAIL") throw SarvamException(SarvamException.Kind.DAILY_LIMIT, "limit"); return answer }
     override suspend fun speak(text: String, language: Language, pace: Float): ByteArray { kotlinx.coroutines.delay(speakDelay); spoken += "${language.code}:$text"; return byteArrayOf(1, 2, 3) }
 }
 
@@ -76,9 +76,20 @@ class TextTest {
         assertNull(Text.withoutChatter("The translation of the input text \"सम्पादक\" from English to Nepali is \"editor\"."))
         assertEquals("Here is the house.", Text.withoutChatter("Here is the house."))
     }
+    @Test fun `real sentences about translation survive`() = listOf(
+        "Here is the English translation of the Gita,\nprinted at Bombay,\nprice two annas.", "The society published a translation of the given verses in 1905.").forEach { assertEquals(it, Text.withoutChatter(it)) }
+    @Test fun `letterheads and English hyphens survive`() {
+        assertEquals("A well-known Anglo-Indian paper of the day", Text.flow("A well-\nknown Anglo-\nIndian paper\nof the day"))
+        assertEquals("Office of the Collector of Poona District\nPoona\n4 March 1931", Text.flow("Office of the Collector of Poona District\nPoona\n4 March 1931"))
+        assertEquals("ایک مصرع،\nدوسرا مصرع۔\nتیسرا", Text.flow("ایک مصرع،\nدوسرا مصرع۔\nتیسرا"))
+    }
+    @Test fun `a table cut short is still a table`() = assertEquals(listOf(listOf("क", "ख"), listOf("ग")), Text.tableRows("<table><tr><td>क</td><td>ख</td></tr><tr><td>ग"))
+        .also { assertIs<Text.Table>(Text.segments("<table><tr><td>क</td><td>ख").single()) }
+    @Test fun `regional calendars are not odd`() = listOf("১৩১২", "۱۳۲۳", "1080").forEach { assertFalse(Text.oddYear(it), it) }
     @Test fun `misread years are flagged`() { assertTrue(Text.oddYear("१६०५")); assertFalse(Text.oddYear("16 July 1920")); assertFalse(Text.oddYear("शके १७९०")) }
     @Test fun `a silently corrected date is caught`() {
         assertTrue(Suggestion("January 1905", "जनवरी, १६०५", 2, true).differs); assertFalse(Suggestion("January 1905", "जनवरी, १९०५", 2, true).differs)
+        listOf("19 January 1905", "5 January 1905").forEach { assertTrue(Suggestion(it, "जनवरी १९०५", 2, true).differs, it) }
     }
     @Test fun `less-than signs in prose survive`() = assertEquals("a < b and c > d", Text.plain("a < b and c > d"))
     @Test fun `file names are safe and keep scripts`() {
@@ -221,6 +232,15 @@ class PipelineTest {
         api.answer = """{"title":{"value":"Saraswati","quote":"सरस्वती"},"creator":{"value":"Dwivedi","quote":"द्विवेदी"},"date":{"value":"January 1905","quote":"जनवरी, १९०५"},"kind":"Periodical","subjects":["Science"],"summary":"A monthly."}"""
         pipe.process(i.id); val d = store.get(i.id)!!.draft!!
         assertTrue(d.title.found && d.date.found); assertFalse(d.creator.found); assertEquals(1, d.date.page); assertFalse(store.get(i.id)!!.catalogued)
+    }
+    @Test fun `no draft never blocks a finished record`() = runBlocking {
+        val i = store.sample(); api.answer = "FAIL"
+        assertEquals(Pipeline.Outcome.DONE, pipe.process(i.id)); assertEquals(Status.READY, store.get(i.id)!!.status); assertNull(store.get(i.id)!!.draft)
+    }
+    @Test fun `lines whose numbers moved are sent one by one`() = runBlocking {
+        val i = store.sample(); api.onTranslate = { if ('\n' in it) "Price 12\nPart" else "E:$it" }
+        onePage(ParsedBlock("a", "भाग", "paragraph", 1), ParsedBlock("b", "मूल्य १२", "paragraph", 2)); pipe.process(i.id)
+        assertEquals(listOf("E:भाग", "E:मूल्य १२"), store.text(i.id, 1)!!.blocks.map { it.english })
     }
     @Test fun `bad catalogue answer still leaves the item ready`() = runBlocking {
         val i = store.sample(); api.answer = "sorry"; assertEquals(Pipeline.Outcome.DONE, pipe.process(i.id)); assertNull(store.get(i.id)!!.draft)

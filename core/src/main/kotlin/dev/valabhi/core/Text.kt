@@ -1,9 +1,9 @@
 package dev.valabhi.core
 
 object Text {
-    private val rowRe = Regex("<tr[^>]*>(.*?)</tr>", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
-    private val cellRe = Regex("<t[dh](\\s[^>]*)?>(.*?)</t[dh]>", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
-    private val tableRe = Regex("<table[^>]*>.*?</table>", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
+    private val rowRe = Regex("<tr[^>]*>(.*?)(?:</tr>|(?=<tr)|$)", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
+    private val cellRe = Regex("<t[dh](\\s[^>]*)?>(.*?)(?:</t[dh]>|(?=<t[dh][\\s>])|$)", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
+    private val tableRe = Regex("<table[^>]*>.*?(?:</table>|$)", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
     private val breakRe = Regex("<br\\s*/?>", RegexOption.IGNORE_CASE)
     private val tagRe = Regex("</?[a-zA-Z][^>]*>")
 
@@ -56,11 +56,15 @@ object Text {
         val lines = s.lines().map { it.trim() }.filter { it.isNotEmpty() }
         if (lines.size < 2) return lines.joinToString("")
         val body = lines.dropLast(1)
-        if (body.count { it.last() in "।॥,;.!?:\"”" } * 2 > body.size) return lines.joinToString("\n")
+        if (body.count { it.last() in "।॥,;.!?:\"”،؛۔؟" } * 2 > body.size) return lines.joinToString("\n")
+        val full = lines.maxOf { it.length }
         val out = StringBuilder(lines[0])
-        for (next in lines.drop(1)) {
+        for ((i, next) in lines.drop(1).withIndex()) {
             val split = out.length > 1 && out.last() == '-' && (out[out.length - 2].isLetter() || isMark(out[out.length - 2])) && next[0].isLetter()
-            if (split) out.setLength(out.length - 1) else out.append(' ')
+            // A line that stops well short of the column ended on purpose, as in an address or a letterhead.
+            if (!split && lines[i].length < full * 0.6) { out.append('\n').append(next); continue }
+            // English hyphens are usually meant (well-known); Indian scripts use them only to break a word.
+            if (split) { if (needsEnglish(next.take(1))) out.setLength(out.length - 1) } else out.append(' ')
             out.append(next)
         }
         return out.toString()
@@ -72,19 +76,27 @@ object Text {
     /** Indian and Arabic digits as 0-9, for the English side. */
     fun latinDigits(s: String) = s.map { c -> if (c.code > 127 && c.isDigit()) '0' + Character.digit(c, 10) else c }.joinToString("")
 
-    private val chatterRe = Regex("(?i)^\\W*here('s| is) (the|a|an)?\\s*(english )?translation|\\btranslation of the (input|given|provided)\\b|\\binput text\\b")
+    /** Whole numbers in [s], whatever digits they are written in. */
+    fun numbers(s: String): Set<String> = Regex("\\d+").findAll(latinDigits(s)).map { it.value.trimStart('0') }.toSet()
+
+    private val preambleRe = Regex("(?i)^\\W*here('s| is) (the|a|an)?\\s*(english )?translation\\b.*:\\s*$")
+    private val chatterRe = Regex("(?i)\\btranslation of the (input|given|provided) (text|word|phrase|sentence)\\b")
 
     /** Drops a model's "Here is the translation:" line. Null if the reply is only talk about the text. */
     fun withoutChatter(s: String): String? {
-        if (!chatterRe.containsMatchIn(s)) return s
-        val rest = s.lines().drop(1).joinToString("\n").trim()
+        val rest = if (preambleRe.containsMatchIn(s.lineSequence().first())) s.lines().drop(1).joinToString("\n").trim() else s
         return rest.takeIf { it.isNotEmpty() && !chatterRe.containsMatchIn(it) }
     }
 
     private val yearRe = Regex("(?<!\\d)(\\d{4})(?!\\d)")
 
-    /** A year no paper record is likely to carry; usually a misread digit. Old calendars (Saka, Samvat) run up to 2100. */
-    fun oddYear(s: String): Boolean = yearRe.findAll(latinDigits(s)).any { it.value.toInt() !in 1700..2100 }
+    /**
+     * A year no paper record is likely to carry; usually a misread digit. Allows the Common, Saka and
+     * Samvat eras (1700-2100), Bengali, Fasli and Hijri (1200-1460) and Kollam (1000-1210).
+     */
+    fun oddYear(s: String): Boolean = yearRe.findAll(latinDigits(s)).any { m ->
+        m.value.toInt().let { it !in 1700..2100 && it !in 1000..1460 }
+    }
 
     /** Escapes characters that Markdown would act on, so OCR text cannot pose as structure. */
     fun markdown(s: String): String = s.lines().joinToString("\n") { line ->

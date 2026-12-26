@@ -93,7 +93,7 @@ data class Item(
 @Serializable
 data class Suggestion(val value: String = "", val quote: String = "", val page: Int = 0, val found: Boolean = false) {
     /** The value has a number its quote does not: the model has corrected or changed what the page says. */
-    val differs get() = found && Regex("\\d+").findAll(value).any { it.value.trimStart('0') !in Text.latinDigits(quote) }
+    val differs get() = found && !Text.numbers(quote).containsAll(Text.numbers(value))
 }
 
 @Serializable

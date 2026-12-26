@@ -8,14 +8,17 @@ export class Meter extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     this.ledger = new Ledger(ctx.storage.kv, {
-      device: Number(env.DEVICE_PAISE), total: Number(env.TOTAL_PAISE), devices: Number(env.NEW_DEVICES),
+      device: Number(env.DEVICE_PAISE), network: Number(env.NETWORK_PAISE), total: Number(env.TOTAL_PAISE),
     });
   }
-  spend(device, paise) { return this.ledger.spend(device, paise, new Date()); }
-  refund(device, paise) { this.ledger.refund(device, paise, new Date()); }
-  own(job, device) { this.ledger.own(job, device); }
+  spend(device, network, paise) { return this.ledger.spend(device, network, paise, new Date()); }
+  refund(device, network, paise) { this.ledger.refund(device, network, paise, new Date()); }
+  own(job, device, key) { this.ledger.own(job, device, key); }
+  resent(device, key) { return this.ledger.resent(device, key); }
   owner(job) { return this.ledger.owner(job); }
 }
+
+const hash = async (s) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].slice(0, 16).map((x) => x.toString(16).padStart(2, "0")).join("");
 
 const reply = (status, code, message, headers = {}) =>
   Response.json({ error: { code, message } }, { status, headers: { "Cache-Control": "no-store", ...headers } });
@@ -43,23 +46,28 @@ export default {
       const { path, paise, job, send } = plan(request.method, url.pathname, body, pages, url.searchParams);
       if (job && (await meter.owner(job)) !== device) throw new HttpError(404, "NOT_FOUND", "No such job.");
 
+      const key = (request.headers.get("idempotency-key") ?? "").slice(0, 120);
+      if (isParse) {
+        const before = await meter.resent(device, key);
+        if (before) return Response.json({ job_id: before, status: "pending" });
+      }
+      const network = paise ? await hash(`${new Date().toDateString()}|${request.headers.get("cf-connecting-ip") ?? "local"}`) : "";
       if (paise) {
-        const refusal = await meter.spend(device, paise);
+        const refusal = await meter.spend(device, network, paise);
         if (refusal) return reply(429, "DAILY_LIMIT", refusal, { "X-Valabhi-Limit": "daily" });
       }
       const headers = new Headers({ "api-subscription-key": env.SARVAM_API_KEY });
       if (body) headers.set("content-type", isParse ? `multipart/form-data; boundary=${BOUNDARY}` : "application/json");
-      const key = request.headers.get("idempotency-key");
-      if (key) headers.set("idempotency-key", `${device}-${key}`.slice(0, 200));
+      if (key) headers.set("idempotency-key", `${device}-${key}`);
 
       let answer;
       try {
         answer = await fetch(SARVAM + path, { method: request.method, headers, body: isParse ? new Blob([send, body, `\r\n--${BOUNDARY}--\r\n`]) : send, redirect: "manual" });
       } catch {
-        if (paise) await meter.refund(device, paise);
+        if (paise) await meter.refund(device, network, paise);
         return reply(502, "UPSTREAM", "Sarvam could not be reached.");
       }
-      if (!answer.ok && paise) await meter.refund(device, paise);
+      if (!answer.ok && paise) await meter.refund(device, network, paise);
       if (answer.status === 401 || answer.status === 403) return reply(503, "SERVER_KEY", "The Valabhi server needs attention.");
       if (answer.status === 402) return reply(429, "DAILY_LIMIT", "Valabhi's shared credits have run out for now.", { "X-Valabhi-Limit": "daily" });
 
@@ -67,7 +75,7 @@ export default {
       if (answer.headers.has("retry-after")) out.set("retry-after", answer.headers.get("retry-after"));
       if (isParse && answer.ok) {
         const text = await answer.text();
-        await meter.own(JSON.parse(text).job_id, device);
+        await meter.own(JSON.parse(text).job_id, device, key);
         return new Response(text, { status: answer.status, headers: out });
       }
       if (path.endsWith("/results") && answer.ok) {

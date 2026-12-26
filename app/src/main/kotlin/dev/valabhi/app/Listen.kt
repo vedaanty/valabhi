@@ -13,11 +13,13 @@ import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
 import kotlin.coroutines.resume
 
 /** Reads a page aloud passage by passage. Audio is made on first listen and kept. */
@@ -44,17 +46,17 @@ class Listener(private val archive: Archive, private val scope: CoroutineScope, 
         stop(); error = null
         job = scope.launch {
             try {
-                val blocks = archive.store.text(item.id, page)?.blocks.orEmpty()
+                val blocks = withContext(Dispatchers.IO) { archive.store.text(item.id, page)?.blocks.orEmpty() }
                 val queue = blocks.indices.filter { it >= from && archive.pipeline.spoken(blocks[it], track) != null }
                 if (queue.isEmpty()) { error = "There is nothing to read aloud here."; return@launch }
                 if (audio.requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return@launch
                 coroutineScope {
-                    var ahead = async { archive.pipeline.speak(item, page, queue[0], track) }
+                    var ahead = async(Dispatchers.IO) { archive.pipeline.speak(item, page, queue[0], track) }
                     queue.forEachIndexed { n, index ->
                         now = Now(page, index, track, preparing = true)
                         val file = ahead.await()
                         // Only one passage is made ahead, so stopping early costs little.
-                        queue.getOrNull(n + 1)?.let { ahead = async { archive.pipeline.speak(item, page, it, track) } }
+                        queue.getOrNull(n + 1)?.let { ahead = async(Dispatchers.IO) { archive.pipeline.speak(item, page, it, track) } }
                         now = Now(page, index, track, preparing = false)
                         if (file != null) playFile(file)
                     }
@@ -73,6 +75,8 @@ class Listener(private val archive: Archive, private val scope: CoroutineScope, 
         p.setAudioAttributes(attributes)
         p.setOnCompletionListener { it.release(); if (player === it) player = null; if (cont.isActive) cont.resume(Unit) }
         p.setOnErrorListener { it, _, _ -> it.release(); if (player === it) player = null; if (cont.isActive) cont.resume(Unit); true }
+        // If the next passage cannot be made, this one must not play on after the Stop button has gone.
+        cont.invokeOnCancellation { if (player === p) { player = null; p.release() } }
         p.setDataSource(file.path); p.prepare(); p.start()
     }
 }
