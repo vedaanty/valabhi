@@ -173,7 +173,7 @@ class Pipeline(
             val text = store.text(id, page.number) ?: continue
             if (text.blocks.any { it.english == null && !it.translationFailed }) {
                 // A lone word translates badly. A page's short lines go together, so each gives the others context.
-                val short = text.blocks.filter { it.english == null && !it.translationFailed }.mapNotNull { shortLine(it) }.filter(Text::needsEnglish).distinct()
+                val short = text.blocks.filter { it.english == null && !it.translationFailed }.mapNotNull { shortLine(it) }.filter { Text.needsEnglish(it) && Text.longestWord(it) > 1 }.distinct()
                 val together = try { cells(short, item, memory) } catch (e: SarvamException) {
                     if (e.kind == SarvamException.Kind.REJECTED) emptyMap() else throw e
                 }
@@ -194,7 +194,7 @@ class Pipeline(
             when (seg) {
                 is Text.Prose -> passage(Text.flow(seg.text), item, memory)
                 is Text.Table -> {
-                    val cells = seg.rows.flatten().filter(Text::needsEnglish).distinct()
+                    val cells = seg.rows.flatten().filter { Text.needsEnglish(it) && Text.longestWord(it) > 1 }.distinct()
                     val known = cells(cells, item, memory)
                     Text.tableHtml(seg.rows.map { row -> row.map { known[it] ?: Text.latinDigits(it) } })
                 }
@@ -208,14 +208,17 @@ class Pipeline(
 
     private suspend fun passage(text: String, item: Item, memory: Store.Memory): String =
         Text.chunks(text, translateLimit(item.lang, item.style)).map { piece ->
-            if (Text.needsEnglish(piece)) buy(piece, item, memory) else Text.latinDigits(piece.trim())
+            // A lone letter has no meaning to translate; the model invents one. It stays as printed.
+            if (Text.needsEnglish(piece) && Text.longestWord(piece) > 1) buy(piece, item, memory) else Text.latinDigits(piece.trim())
         }.joinToString(" ").trim()
 
     private suspend fun buy(piece: String, item: Item, memory: Store.Memory): String {
         val key = "${item.language}|${item.style}|$piece"
         memory[key]?.let { return it }
         val reply = Text.withoutChatter(api.translate(piece, item.lang, item.style))
-            ?: throw SarvamException(SarvamException.Kind.REJECTED, "The translator talked about the text instead of translating it.")
+            // A reply far longer than its source is explanation or invention, not translation.
+            ?.takeIf { it.length <= piece.length * 4 + 20 }
+            ?: throw SarvamException(SarvamException.Kind.REJECTED, "The translator did not translate this text.")
         memory.put(key, reply)
         return reply
     }
@@ -237,7 +240,7 @@ class Pipeline(
             if (lines.size == g.size && lines.none { it.isEmpty() } &&
                 // A number that moved to another line means the lines no longer match up.
                 g.zip(lines).all { (from, to) -> Text.numbers(from).all { it in Text.numbers(to) || it.length < 2 } }) g.zip(lines).toMap(out)
-            else g.forEach { cell ->
+            else g.filter { Text.longestWord(it) > 2 || g.size == 1 }.forEach { cell ->
                 // An abbreviation the translator refuses stays as printed; it must not cost the rest of the table.
                 try { out[cell] = passage(cell, item, memory) } catch (e: SarvamException) { if (e.kind != SarvamException.Kind.REJECTED) throw e }
             }

@@ -98,6 +98,13 @@ object Text {
         m.value.toInt().let { it !in 1700..2100 && it !in 1000..1460 }
     }
 
+    /** The longest run of letters in [s], not counting vowel signs: 1 for an abbreviation such as தி or वि. */
+    fun longestWord(s: String): Int {
+        var best = 0; var run = 0
+        for (c in s) when { c.isLetter() -> { run++; best = maxOf(best, run) }; isMark(c) -> {}; else -> run = 0 }
+        return best
+    }
+
     /** Escapes characters that Markdown would act on, so OCR text cannot pose as structure. */
     fun markdown(s: String): String = s.lines().joinToString("\n") { line ->
         val safe = line.replace(Regex("([\\\\`*_\\[\\]<|])"), "\\\\$1")

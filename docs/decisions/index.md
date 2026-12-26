@@ -6,3 +6,4 @@
 - [adr-0004](adr/0004-quotes-checked-by-code.md) Catalogue quotes are checked by code; a person approves
 - [gotcha-0002](gotchas/0002-producestate-key.md) produceState keeps old values when keys change
 - [gotcha-0003](gotchas/0003-short-lines-translate-badly.md) Translate short lines together
+- [gotcha-0004](gotchas/0004-abbreviations-invented.md) Never translate lone letters; refuse overlong replies

@@ -203,13 +203,19 @@ class PipelineTest {
     }
     @Test fun `table falls back when lines do not match`() = runBlocking {
         val i = store.sample(); api.onTranslate = { if ('\n' in it) "merged" else "E:$it" }
-        onePage(ParsedBlock("t", "<table><tr><td>क</td><td>ख</td></tr></table>", "table")); pipe.process(i.id)
-        assertEquals(listOf(listOf("E:क", "E:ख")), Text.tableRows(store.text(i.id, 1)!!.blocks[0].english!!))
+        onePage(ParsedBlock("t", "<table><tr><td>चावल</td><td>खजूर</td></tr></table>", "table")); pipe.process(i.id)
+        assertEquals(listOf(listOf("E:चावल", "E:खजूर")), Text.tableRows(store.text(i.id, 1)!!.blocks[0].english!!))
     }
     @Test fun `one refused cell does not cost the table`() = runBlocking {
-        val i = store.sample(); api.onTranslate = { if ("ख" in it) throw SarvamException(SarvamException.Kind.REJECTED, "x") else "E:$it" }
-        onePage(ParsedBlock("t", "<table><tr><td>क</td><td>ख</td></tr></table>", "table")); pipe.process(i.id)
-        assertEquals(listOf(listOf("E:क", "ख")), Text.tableRows(store.text(i.id, 1)!!.blocks[0].english!!))
+        val i = store.sample(); api.onTranslate = { if ("खजूर" in it) throw SarvamException(SarvamException.Kind.REJECTED, "x") else "E:$it" }
+        onePage(ParsedBlock("t", "<table><tr><td>चावल</td><td>खजूर</td></tr></table>", "table")); pipe.process(i.id)
+        assertEquals(listOf(listOf("E:चावल", "खजूर")), Text.tableRows(store.text(i.id, 1)!!.blocks[0].english!!))
+    }
+    @Test fun `abbreviations are never given an invented meaning`() = runBlocking {
+        val i = store.sample(); api.onTranslate = { "The name \"Thithi\" comes from a Sanskrit word which means a period of time." }
+        onePage(ParsedBlock("t", "<table><tr><td>தி</td><td>தி-56-53</td><td>வாரம்</td></tr></table>", "table", 1), ParsedBlock("b", "र", "page-number", 2)); pipe.process(i.id)
+        val b = store.text(i.id, 1)!!.blocks
+        assertEquals(listOf(listOf("தி", "தி-56-53", "வாரம்")), Text.tableRows(b[0].english!!)); assertEquals("र", b[1].english)
     }
     @Test fun `two runs at once do the work once`() = runBlocking {
         val i = store.sample(3)
