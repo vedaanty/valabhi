@@ -262,6 +262,7 @@ private fun Passage(block: Block, track: Track, item: Item, lit: Boolean, tap: (
     val type = MaterialTheme.typography
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
     val words = block.on(track)
+    if (block.text.none { it.isLetterOrDigit() }) return // printer's ornaments
     // Naming the language lets a screen reader choose the right voice.
     fun tagged(s: String, tag: String = language.htmlTag) = AnnotatedString(s, SpanStyle(localeList = LocaleList(tag)))
     Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small).background(if (lit) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.background)

@@ -74,7 +74,7 @@ fun NewRecordScreen(files: List<File>, back: () -> Unit, save: suspend (String, 
     val scope = rememberCoroutineScope()
     Page("New record", back, bottom = {
         Column(Modifier.navigationBarsPadding().imePadding().padding(20.dp, 10.dp)) {
-            Text("The pages go to Sarvam in India to be read and translated. Sarvam's documents say it keeps them for up to 45 days. Your archive itself stays on this phone.",
+            Text("The pages go to Sarvam to be read and translated. Sarvam's documents say it keeps them for up to 45 days. Your archive itself stays on this phone.",
                 style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Button({
                 saving = true; error = null

@@ -3,3 +3,6 @@
 - [adr-0002](adr/0002-folder-is-truth.md) The item folder is the source of truth
 - [adr-0003](adr/0003-scanner-base-mode.md) Scanner uses BASE mode
 - [gotcha-0001](gotchas/0001-zip-names.md) Keep paths inside an exported bag ASCII
+- [adr-0004](adr/0004-quotes-checked-by-code.md) Catalogue quotes are checked by code; a person approves
+- [gotcha-0002](gotchas/0002-producestate-key.md) produceState keeps old values when keys change
+- [gotcha-0003](gotchas/0003-short-lines-translate-badly.md) Translate short lines together

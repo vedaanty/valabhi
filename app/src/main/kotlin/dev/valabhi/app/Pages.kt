@@ -9,6 +9,7 @@ import android.graphics.pdf.PdfRenderer
 import android.net.Uri
 import android.util.LruCache
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
@@ -92,14 +93,17 @@ private val bitmaps = object : LruCache<String, ImageBitmap>((Runtime.getRuntime
 /** The picture in [file], no larger than needed for [longSide]. Null while loading. */
 @Composable
 fun pageBitmap(file: File, longSide: Int): ImageBitmap? {
-    val key = "${file.path}@$longSide"
-    return produceState(bitmaps[key], key) {
-        if (value == null) value = withContext(Dispatchers.IO) {
-            val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            BitmapFactory.decodeFile(file.path, o)
-            var sample = 1
-            while (max(o.outWidth, o.outHeight) / (sample * 2) >= longSide) sample *= 2
-            BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply { inSampleSize = sample })?.asImageBitmap()?.also { bitmaps.put(key, it) }
-        }
-    }.value
+    val name = "${file.path}@$longSide"
+    // produceState keeps its old value when its key changes, which once showed page 1's scan beside page 3's text.
+    return key(name) {
+        produceState(bitmaps[name], name) {
+            if (value == null) value = withContext(Dispatchers.IO) {
+                val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                BitmapFactory.decodeFile(file.path, o)
+                var sample = 1
+                while (max(o.outWidth, o.outHeight) / (sample * 2) >= longSide) sample *= 2
+                BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply { inSampleSize = sample })?.asImageBitmap()?.also { bitmaps.put(name, it) }
+            }
+        }.value
+    }
 }
