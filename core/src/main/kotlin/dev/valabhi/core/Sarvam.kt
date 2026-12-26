@@ -55,14 +55,14 @@ fun translateLimit(from: Language, style: TranslationStyle) = if (everyday(from,
 
 /**
  * Client for the Sarvam endpoints Valabhi uses. The app points [baseUrl] at the Valabhi server and
- * sends an install ID in [credentialHeader]; the Sarvam key stays on the server (adr-0001).
+ * sends an install ID instead of a key ([viaServer]); the Sarvam key stays on the server (adr-0001).
  * The credential is read for every call and never logged.
  */
 class SarvamClient(
     private val baseUrl: String = "https://api.sarvam.ai",
     private val translatePerMinute: Int = 55,
     private val backoffMs: Long = 1500,
-    private val credentialHeader: String = "api-subscription-key",
+    private val viaServer: Boolean = false,
     private val apiKey: () -> String,
 ) : SarvamApi {
     private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true }
@@ -74,6 +74,10 @@ class SarvamClient(
     private val limiter = RateLimiter(translatePerMinute, 60_000)
 
     override suspend fun submitParse(zip: File, language: Language, contentType: ContentType, idempotencyKey: String): String {
+        if (viaServer) {
+            val address = "$baseUrl/doc-ai/v1/job/parse?language=${language.code}&content_type=${contentType.api}"
+            return field(call { url(address).header("Idempotency-Key", idempotencyKey).post(zip.asRequestBody("application/zip".toMediaType())) }, "job_id")
+        }
         val form = MultipartBody.Builder("valabhi-$idempotencyKey").setType(MultipartBody.FORM)
             .addFormDataPart("file", zip.name, zip.asRequestBody("application/zip".toMediaType()))
             .addFormDataPart("language", language.code)
@@ -158,7 +162,7 @@ class SarvamClient(
         if (key.any { it.code !in 33..126 }) throw SarvamException(SarvamException.Kind.BAD_KEY, "The Sarvam API key contains characters a key cannot have.")
         var attempt = 0
         while (true) {
-            val request = Request.Builder().apply(build).header(credentialHeader, key).build()
+            val request = Request.Builder().apply(build).header(if (viaServer) "x-valabhi-device" else "api-subscription-key", key).build()
             val (code, retryAfter, daily, body) = http.newCall(request).await()
             if (code in 200..299) return body
             val message = errorMessage(body)?.replace(key, "[key]")

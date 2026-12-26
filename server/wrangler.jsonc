@@ -1,0 +1,9 @@
+{
+  "name": "valabhi",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "durable_objects": { "bindings": [{ "name": "METER", "class_name": "Meter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Meter"] }],
+  "vars": { "DEVICE_PAISE": "6000", "TOTAL_PAISE": "20000", "NEW_DEVICES": "100" },
+  "observability": { "enabled": false }
+}
