@@ -37,7 +37,7 @@
                 0.984985,
                 0.70296293
             ],
-            "english": "The owner of Induprakash printing press, having obtained copies from Talegaon, Dehu, Pandharpur, and Kadus, and after conducting research, has now published the book. We ourselves have seen it in Dehu, and it is considered pure and suitable for everyone to acquire. \nDate: Falgun Vadya 5, Shaka 1790\nIn the year of the glorious name.",
+            "english": "The owner of Induprakash printing press, having obtained copies from Talegaon, Dehu, Pandharpur, and Kadus, and after conducting research, has now published the book. We have personally seen it in Dehu, and it is considered authentic and suitable for everyone to acquire. \nDate: Falgun Vadya 5, Shake 1790\nIn the year of Vibhavanamasa.",
             "translationFailed": false
         },
         {
@@ -50,8 +50,8 @@
                 0.9657658,
                 0.83185184
             ],
-            "english": "• The correct translation is: Bhau Ramchandra Katkar, a resident of Solapur,\nby himself.",
-            "translationFailed": false
+            "english": null,
+            "translationFailed": true
         }
     ],
     "failed": false
