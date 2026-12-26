@@ -11,7 +11,7 @@ We offer our salutations to the Supreme Lord.
 
 ## Anandabodini
 
-"The knowledge that reveals the true meaning of all things is the mother of all knowledge" - Thiruvalluvar. (All Rights Reserved.)
+"The knowledge of discerning the true essence of a thing, even in the presence of its mother, is the true knowledge." - Thiruvalluvar. (All Rights Reserved.)
 
 Volume
 
@@ -21,10 +21,10 @@ Raudhri Var Aadi Me Kav 1920 Var July 16
 
 ### \- - OXC - -
 
-I will bow to the Supreme Lord, who is beyond the reach of the two-eyed world, who is not known by the single self, who is not known by the three-eyed one, who is not known by the Lord of the universe, who is not known by the ocean of bliss, who is not known by the eyes that wander in the midst of the ocean, who is not known by the eyes that are filled with compassion, who is not known by the eyes that are filled with love, who is not known by the eyes that are filled with sorrow, who is not known by the eyes that are filled with fear, who is not known by the eyes that are filled with anger, who is not known by the eyes that are filled with jealousy, who is not known by the eyes that are filled with hatred, who is not known by the eyes that are filled with greed, who is not known by the eyes that are filled with pride, who is not known by the eyes that are filled with delusion, who is not known by the eyes that are filled with ignorance, who is not known by the eyes that are filled with falsehood, who is not known by the eyes that are filled with the three-eyed one, who is not known by the eyes that are filled with the Lord of the universe, who is not known by the eyes that are filled with the ocean of bliss, who is not known by the eyes that wander in the midst of the ocean, who is not known by the eyes that are filled with compassion, who is not known by the eyes that are filled with love, who is not known by the eyes that are filled with fear, who is not known by the eyes that are filled with anger, who is not known by the eyes that are filled with jealousy, who is not known by the eyes that are filled with hatred, who is not known by the eyes that are filled with greed, who is not known by the eyes that are filled with pride, who is not known by the eyes that are filled with delusion, who is not known by the eyes that are filled with ignorance, who is not known by the eyes that are filled with falsehood, who is not known by the eyes that are filled with the three-eyed one, who is not known by the eyes that are filled with the Lord of the universe, who is not known by the eyes that are filled with the ocean of bliss, who is not known by the eyes that wander in the midst of the ocean, who is not known by the eyes that are filled with compassion, who is not known by the eyes that are filled with love, who is not known by the eyes that are filled with fear, who is not known by the eyes that are filled with anger, who is not known by the eyes that are filled with jealousy, who is not known by the eyes that are filled with hatred, who is not known by the eyes that are filled with greed, who is not known by the eyes that are filled with pride, who is not known by the eyes that are filled with delusion, who is not known by the eyes that are filled with ignorance, who is not known by the eyes that are filled with falsehood, who is not known by the eyes that are filled with the three-eyed one, who is not known by the eyes that are filled with the Lord of the universe, who is not known by the eyes that are filled with the ocean of bliss, who is not known by the eyes that wander in the midst of the ocean, who is not known by the eyes that are filled with compassion, who is not known by the eyes that are filled with love, who is not known by the eyes that are filled with fear, who is not known by the eyes that are filled with anger, who is not known by the eyes that are filled with jealousy, who is not known by the eyes that are filled with hatred, who is not known by the eyes that are filled with greed, who is not known by the eyes that are filled with pride, who is not known by the eyes that are filled with delusion, who is not known by the eyes that are filled with ignorance, who is not known by the eyes that are not known by the eyes that are filled with falsehood, who is not known by the eyes that are filled with the three-eyed one, who is not known by the eyes that are filled with the Lord of the universe, who is not known by the eyes that are filled with the ocean of bliss, who is not known by the eyes that wander in the midst of the ocean, who is not known by the eyes that are filled with compassion, who is not known by the eyes that are filled with love, who is not known by the eyes that are filled with fear, who is not known by the eyes that are filled with anger, who is not known by the eyes that are filled with jealousy, who is not known by the eyes that are filled with hatred, who is not known by the eyes that are filled with greed, who is not known by the eyes that are filled with pride, who is not known by the eyes that are filled with delusion, who is not known by the eyes that are filled with ignorance, who is not known by the eyes that are filled with falsehood, who is not known by the eyes that are filled with the three-eyed one, who is not known by the eyes that are filled with the Lord of the universe, who is not known by the eyes that are filled with the ocean of bliss, who is not known by the eyes that wander in the midst of the ocean, who is not known by the eyes that are filled with compassion, who is not known by the eyes that are filled with love, who is not known by the eyes that are filled with fear, who is not known by the eyes that are filled with anger, who is not known by the eyes that are filled with jealousy, who is not known by the eyes that are filled with hatred, who is not known by the eyes that are filled with greed, who is not known by the eyes that are filled with pride, who is not known by the eyes that are filled with delusion, who is not known by the eyes that are filled with ignorance, who is not known by the eyes that are filled with falsehood, who is not known by the eyes that are filled with the three-eyed one, who is not known by the eyes that are filled with the Lord of the universe, who is not known by the eyes that are filled with the ocean of bliss, who is not known by the eyes that wander in the midst of the ocean, who is not known by the eyes that are filled with compassion, who is not known by the eyes that are filled with love, who is not known by the eyes that are filled with fear, who is not known by the eyes that are filled with anger, who is not known by the eyes that are filled with jealousy, who is not known by the eyes that are filled with hatred, who is not known by the eyes that are filled with greed, who is not known by the eyes that are filled with pride, who is not known by the eyes that are filled with delusion, who is not known by the eyes that are filled with ignorance, who is not known by the eyes that are filled with falsehood, who is not known by the eyes that are filled with the three-eyed one, who is not known by the eyes that are filled with the Lord of the universe, who is not known by the eyes that are filled with the ocean of bliss, who is not known by the eyes that wander in the midst of the ocean, who is not known by the eyes that are filled with compassion, who is not known by the eyes that are filled with love, who is not known by the eyes that are filled with fear, who is not known by the eyes that are filled with anger, who is not known by the eyes that are filled with jealousy, who is not known by the eyes that are filled with hatred, who is not known by the eyes that are filled with greed, who is not known by the eyes that are filled with pride, who is not known by the eyes that are filled with delusion, who is not known by the eyes that are filled with ignorance, who is not known by the eyes that are filled with falsehood, who is not known by the eyes that are filled with the three-eyed one, who is not known by the eyes that are filled with the Lord of the universe, who is not known by the eyes that are filled with the ocean of bliss, who is not known by the eyes that wander in the midst of the ocean, who is not known by the eyes that are filled with compassion, who is not known by the eyes that are filled with love, who is not known by the eyes that are filled with fear, who is not known by the eyes that are filled with anger, who is not known by the eyes that are filled with jealousy, who is not known by the eyes that are filled with hatred, who is not known by the eyes that are filled with greed, who is not known by the eyes that are filled with pride, who is not known by the eyes that are filled with delusion, who is not known by the eyes that are filled with ignorance, who is not known by the eyes that are filled with falsehood, who is not known by the eyes that are filled with the three-eyed one, who is not known by the eyes that are filled with the Lord of the universe, who is not known by the eyes that are filled with the ocean of bliss, who is not known by the eyes that wander in the midst of the ocean, who is not known by the eyes that are filled with compassion, who is not known by the eyes that are filled with love, who is not known by the eyes that are filled with fear, who is not known by the eyes that are filled with anger, who is not known by the eyes that are filled with jealousy, who is not known by
+*[Not translated]* இருவிழிக ளுலகறிந்துந் தனையறியா ததுபோ லியானறியும் பொருளலதிங் கெனையறியா மையினாற் கருவிடைபுக் கின்பதுன்பக் கடலிடையே சுழன்று கண்கலக்கப் படுவேனைக் கருணைவிழி யதனா லருவினைக ளறநோக்கி யாணவமே போக்கி யகமகமென் றிருந்தவெலா மறிவுகொடே நீக்கிப் பருவமதிற் பதந்தாக்கிக் கற்பனைக ளியாவும் பாழாக்கித தானாக்கும் பரகுருவைப் பணிவாம். மூலமா யெவைக்கு மறிவொணா வுருவாய் மும்மலங் களைந்தவர்க கெளிதா யாலபோ சனஞ்செய் தழிவிலா தவனா யருமறைச் சிரத்தொளிர் பவனாய்ப் பாலலோ சனனாய்ப் பசததொரும் பதியாய்ப் பக்குவச் சனகனா தியாககா
+யாலமா நீழ லமர்ந்துறை பவனை யகத்தவி சிருத்தியின் படைவாம்.
 
-O Lord, who is the great compassionate one, who is the embodiment of immense kindness, who is the one who resides in the other worlds, and who is the one who is the source of all knowledge, and who is the one who is the ultimate reality, I am but a small one, like the water that is clear and boundless, who is clinging to you, who is the one who is surrounded by the eternal and unchanging light of the sun, which is like the sun that is the source of all knowledge, and who is the one who is the ultimate reality.  
-Note: The translation provided is based on the given Tamil text, which appears to be a poetic and philosophical passage. The translation aims to maintain the original tone and meaning of the text, while also ensuring that it sounds natural and fluent in English.
+*[Not translated]* பொறியிற் செறியைம் புலக்கனியைப் புந்திக் கவராற் புகுந்திழுத்து மருகிச் சுழலு மனக்குரங்கு மாள வாளா விருப்பேனோ அறிவுக் கறிவாய்ப் பூரணமா யகண்டா னந்த மயமாகிப் பிறிவற் றிருக்கும் பெருங்கருணைப் பெம்மா னேயெம் பெருமானே. உரையுணர் விறந்து தம்மை யுணர்பவ ருணர்வி னூடே கரையிலா வின்ப வெள்ளங் காட்டிடு முகிலே மாறாப் பரையெனுங் கிரணஞ் சூழ்ந்த பானுவே நின்னைப் பற்றித் திரையிலா நீர்போற் சித்தந் தெளிவனோ சிறிய னேனே.
 
 ---
 
@@ -36,9 +36,9 @@ Iraelaathiriivaari Aadimeekoo
 
 Our prayer.
 
-By the grace of the Supreme Being, who is the embodiment of infinite, perfect, and eternal bliss, the treasure of compassion, and the self-born one who never diminishes, the fifth year of our Anandabodini has been completed satisfactorily, and this sixth year has begun. It is a truth that everyone has witnessed that the magazines have faced many obstacles due to paper shortages and various other unforeseen reasons. Without getting caught up in any of these obstacles, we wholeheartedly praise and praise the venerable Prime Minister, who has been publishing our Anandabodha every month for the past five years, according to the agreed upon schedule, and has brought joy to thousands of subscribers.
+By the grace of the Supreme Being, who is the embodiment of infinite, perfect, and eternal bliss, the treasure of compassion, and the self-born one who never diminishes, the fifth year of our Anandabodini has been completed satisfactorily, and this sixth year has begun. It is a truth that everyone has witnessed that the magazines have faced many obstacles due to paper shortages and various other unforeseen reasons. Without getting caught up in any of these obstacles, we wholeheartedly praise and praise the great soul who has been publishing our Anandanathan in a timely manner every month for the past five years, bringing joy to thousands of subscribers.
 
-To our esteemed readers and well-wishers, who have supported and contributed to the success of our magazine from its inception to the present day, we offer our heartfelt gratitude and sincere prayers for the long life and prosperity of the benevolent Lord Murugan.
+To our esteemed readers and well-wishers, who have been a constant source of support and dedication to the success of our magazine since its inception, we offer our heartfelt gratitude and sincere prayers for the long life and prosperity of the benevolent Lord Murugan.
 
 Even when the prices of printing equipment like paper and ink are skyrocketing, we are managing the magazine with a very low subscription fee of one rupee, without increasing the subscription rate. It goes without saying that this is not done without any profit motive. However, it is said that doing something without any selfish intention is human nature. Therefore, we also have a request in this matter. That is, our precious, divine mother tongue should continue to flourish without losing its unique greatness, and as a sign of that, every...
 
@@ -50,17 +50,17 @@ Why Journalism and Preaching?
 
 3
 
-Our heartfelt request is that at least one Anandapothini should be published in every family. We completely trust our dear friends to fulfill that request. Since they are experienced individuals who understand the nature of our magazine, they are the ones who can explain the benefits it offers to others. As we begin our sixth year, if each of our dear readers shows the same dedication, we will not hesitate to refine the magazine's structure as much as we can. May the Lord, who is the ocean of grace, bless us so that we can fulfill the request of our devotees.
+Our heartfelt request is that at least one Anandapothini should be published in every family. We completely trust our dear friends to fulfill that request. Since they are experienced individuals who understand the nature of our magazine, they are the ones who can explain the benefits it offers to others. As we begin our sixth year, if each of our beloved readers shows the same dedication, we will not hesitate to refine the magazine's structure as much as we can. May the Lord, who is the ocean of grace, grant us the grace to fulfill the request of His devotees.
 
 Homdatsad.
 
 ### Why Journalism and Preaching?
 
-Friends! To accomplish a task with a tool, it is only through proper use that the goal is achieved. A carpenter possesses many tools. What is the benefit of him carefully examining them, being pleased, and safely storing them in a box? Or, if he starts handling them and then uses a chisel to do what he should have done with a saw, or a saw to do what he should have done with a hammer, how can his work be fulfilled? Only by knowing and using the appropriate tool for the occasion will the intended task be accomplished.
+Friends! To accomplish a task with one tool, it is only through the proper use of that tool that success is achieved. A carpenter has many tools. What is the use of him carefully examining them, being pleased with them, and storing them safely in a box? Or, if he starts using them and then uses a chisel for what should be done with a saw, and a saw for what should be done with a hammer, how can his work be completed? Only by knowing and using the appropriate tool for the occasion will the intended task be accomplished.
 
 Similarly, reading newspapers and listening to sermons will not be beneficial to the country. All other countries have reached a higher state through these two, flourishing with prosperity, excellence, and wealth. It is a great misfortune that these are not as useful in our sacred land as they should be. Besides that, let us consider whether these are useful in any way that is beneficial to the extent that they are within our means.
 
-In our country, most people who read newspapers consider it a way to stay informed about current affairs and learn about amusing and strange things. There isn't much difference between a newspaper and a sermon. In a sermon, a person...
+In our country, most people who read newspapers consider it a way to stay informed about current affairs and to learn about amusing and strange things. There isn't much difference between a newspaper and a sermon. In a sermon, a person...
 
 ---
 
@@ -72,39 +72,39 @@ Iralathiri Aavani Me - Salivaganam 1843-Kali Yugaadi 5022 Pasali 1329-30—Kolla
 
 English: August-September 1920
 
-| Aavani Meemee | Agastmee | Week | Didi. | Nakshatram. | Yoga. | Special features. |  |
+| Aavani Meemee | Agastmee | Week | திதி. | Nakshatram. | Yoga. | Special features. |  |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 16 | The name "Thithi" is derived from the Sanskrit word "तिथि", which means "date" or "period". | தி-56-53 | Pura-13-37 | Sid-60 |  |  |
-| 2 | 17 | I am very happy to see that you have recovered. | S-55-1 | Uth-12-27 | A-12C |  |  |
-| 3 | 18 | Poo | P-54-27 | As-12-27 | M-12C |  |  |
-| 4 | 19 | V | Sush-55-6 | Sid-13-59 | C-15A | 7-Viru-Che | The translation of the given Tamil text "புத" to English is "bud".  However, a more natural translation would be: "The Bud" |
-| 5 | 20 | V | Sub-57-3 | Sua-16-44 | C-60 | 11-Singh-Budha |  |
-| 6 | 21 | The government has also announced that it will provide Rs 10,000 to those who lost their jobs due to the pandemic. | A-60-0 | Visa-20-40 | C-60 | 15-Kan-Su | Choo-gu |
-| 7 | 22 | I am very happy to see that you have recovered. | A-1-26 | Anu-25-42 | M-60 | 28-Kan-Pu | Sa-Su |
-| 8 | 23 | The name "Thithi" is derived from the Sanskrit word "तिथि", which means "date" or "period". | November 4-29 | K-31-33 | Sid-60 | Ra-Ku |  |
-| 9 | 24 | I am very happy to see that you have recovered. | Dasah-9-29 | Source-37-58 | A-37C | Chev |  |
-| 10 | 25 | Poo | A-14-25 | Pura-44-35 | Ami-60 | கெர்ப்பதானம் |  |
-| 11 | 26 | V | Tu-19-20 | Ura-50-50 | Sid-60 | The translation of the given Tamil text "கடகம் விவசாயம்" to English is: "Kadaagam Agriculture" |  |
-| 12 | 27 | V | The translation of the given Tamil text "தி-23-43" to English is: "The number is 23-43." | Thiru-57-23 | M-57C | The translation of the given Tamil text "கன்னியந்திரவேலை" to English is: "The work of a maid" or "the maid's job" |  |
-| 13 | 28 | The government has also announced that it will provide Rs 10,000 to those who lost their jobs due to the pandemic. | S-27-21 | Avi-60-0 | Sita-60 | Wear jewelry. |  |
-| 14 | 29 | I am very happy to see that you have recovered. | O-29-51 | Avi-0-54 | M-1C | Business and Travel |  |
-| 15 | 30 | The name "Thithi" is derived from the Sanskrit word "तिथि", which means "date" or "period". | Pra-31-7 | Sada-4-6 | Sith-4m | Night Journey |  |
-| 16 | 31 | I am very happy to see that you have recovered. | Tu-31-7 | Boot-5-48 | M-5A | Seemantham, 2nd Marriage |  |
-| 17 | 1 | Poo | தி-29-50 | Uth-7-19 | C-7U | Agriculture, irrigation. |  |
-| 18 | 2 | V | Sa-27-20 | Ray-7-12 | A-5C | Seemantham, Business |  |
-| 19 | 3 | V | P-23-51 | The translation of the given Tamil text "அசு-5-53" to English is: "Asu-5-53" | A-5C | According to the Bible |  |
-| 20 | 4 | The government has also announced that it will provide Rs 10,000 to those who lost their jobs due to the pandemic. | Sash-19-28 | Para-3-39 | C-3a | கெர்ப்பதானம் |  |
-| 21 | 5 | I am very happy to see that you have recovered. | Sub-14-36 | \*Kiru-0-39 | A-60C | The second marriage, Vyapa |  |
-| 22 | 6 | The name "Thithi" is derived from the Sanskrit word "तिथि", which means "date" or "period". | A-52 | Mirra-53-10 | A-60 | The second marriage, Vyapa |  |
-| 23 | 7 | I am very happy to see that you have recovered. | Muscle 53-58 | Thiru-43-58 | M-48-C | Gemini Travel |  |
-| 24 | 8 | Poo | A-50-37 | Puna-44-39 | Sid-60 | Agriculture |  |
-| 25 | 9 | V | Tu-44-47 | Pooza-40-36 | A.C. 60 | The translation of the given Tamil text "கன்னி சீமந்தம்" to English is: "The First Night of the Virgin" |  |
-| 26 | 10 | V | தி-39-28 | Ay-37-18 | Maram-60 | ......... |  |
-| 27 | 11 | Saturday | S-34-46 | Magha-34-26 | A-34C | Village Entry |  |
-| 28 | 12 | I am very happy to see that you have recovered. | ●-30-55 | Pura-32-20 | C32a | Small grain seed |  |
-| 29 | 13 | The name "Thithi" is derived from the Sanskrit word "तिथि", which means "date" or "period". | Pra-27-54 | Uth-18-32 | Sid-60 | Black Night |  |
-| 30 | 14 | I am very happy to see that you have recovered. | Tu-26-7 | As-31-17 | C-60 | Thulanam Nattu Nadu. |  |
-| 31 | 15 | Poo | Ti-25-28 | Chit-32-30 | C-60 | The translation of the given Tamil text "கன்னி சீமந்தம்" to English is: "The First Night of the Virgin" |  |
+| 1 | 16 | தி | தி-56-53 | பூர-13-37 | சித்-60 |  |  |
+| 2 | 17 | செ | ச-55-1 | உத்-12-27 | அ-12சி |  |  |
+| 3 | 18 | பு | ப-54-27 | அஸ்-12-27 | ம-12சி |  |  |
+| 4 | 19 | வி | சஷ்-55-6 | சித்-13-59 | சி-15அ | 7-விரு-செ | புத |
+| 5 | 20 | வெ | சப்-57-3 | சுவா-16-44 | சி-60 | 11-சிங்-புத |  |
+| 6 | 21 | ச | அ-60-0 | விசா-20-40 | சி-60 | 15-கன்-சு | சூ-கு |
+| 7 | 22 | ஞா | அ-1-26 | அனு-25-42 | ம-60 | 28-கன்-பு | ச-சு |
+| 8 | 23 | தி | நவ-4-29 | கே-31-33 | சித்-60 | ரா-கு |  |
+| 9 | 24 | செ | தச-9-29 | மூல-37-58 | அ-37சி | செவ் |  |
+| 10 | 25 | பு | ஏ-14-25 | பூரா-44-35 | அமி-60 | கெர்ப்பதானம் |  |
+| 11 | 26 | வி | து-19-20 | உரா-50-50 | சித்-60 | கடகம் விவசாயம் |  |
+| 12 | 27 | வெ | தி-23-43 | திரு-57-23 | ம-57-சி | கன்னியந்திரவேலை |  |
+| 13 | 28 | ச | ச-27-21 | அவி-60-0 | சித-60 | Wear jewelry. |  |
+| 14 | 29 | ஞா | O-29-51 | அவி-0-54 | ம-1சி | Business and Travel |  |
+| 15 | 30 | தி | பிர-31-7 | சத-4-6 | சித்-4ம | Night Journey |  |
+| 16 | 31 | செ | து-31-7 | பூட்-5-48 | ம-5அ | Seemantham, 2nd Marriage |  |
+| 17 | 1 | பு | தி-29-50 | உட்-7-19 | சி-7உ | Agriculture, irrigation. |  |
+| 18 | 2 | வி | ச-27-20 | ரே-7-12 | அ-5சி | Seemantham, Business |  |
+| 19 | 3 | வெ | ப-23-51 | அசு-5-53 | அ-5சி | According to the script |  |
+| 20 | 4 | ச | சஷ்-19-28 | பர-3-39 | சி-3அ | கெர்ப்பதானம் |  |
+| 21 | 5 | ஞா | சப்-14-36 | \*கிரு-0-39 | அ-60சி | The second marriage, Vyapa |  |
+| 22 | 6 | தி | அ- -52 | மிர-53-10 | அ-60 | The second marriage, Vyapa |  |
+| 23 | 7 | செ | தச-53-58 | திரு-43-58 | ம-48-சி | Gemini Travel |  |
+| 24 | 8 | பு | ஏ-50-37 | புன-44-39 | சித்-60 | Agriculture |  |
+| 25 | 9 | வி | து-44-47 | பூச-40-36 | அசி-60 | கன்னி சீமந்தம் |  |
+| 26 | 10 | வெ | தி-39-28 | ஆயி-37-18 | மர-60 | ......... |  |
+| 27 | 11 | சனி | ச-34-46 | மக-34-26 | அ-34சி | Village Entry |  |
+| 28 | 12 | ஞா | ●-30-55 | பூர-32-20 | சி32அ | Small grain seed |  |
+| 29 | 13 | தி | பிர-27-54 | உத்-18-32 | சித்-60 | The night of the dark |  |
+| 30 | 14 | செ | து-26-7 | அஸ்-31-17 | சி-60 | Plant the seedlings in a balanced way. |  |
+| 31 | 15 | பு | தி-25-28 | சித்-32-30 | சி-60 | கன்னி சீமந்தம் |  |
 
 PRINTED AND PUBLISHED BY N. MUNISAWMI MUDALIAR AT THE "ANANDA BODHINI" PRESS, 15, VENKATESA MAISTRY STREET, MADRAS.
 

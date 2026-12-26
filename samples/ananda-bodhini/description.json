@@ -1,5 +1,5 @@
 {
-    "id": "15b0be13-e158-4a07-8063-544ca0dece5e",
+    "id": "71e457a9-38ce-4a67-9f5c-bf1e7621b0b0",
     "title": "Ananda Bodhini, July 1920",
     "creator": "",
     "date": "",
@@ -7,7 +7,7 @@
     "languageCode": "ta-IN",
     "rights": "Published 1920. Marked public domain by the uploader.",
     "notes": "",
-    "scannedAt": "2026-12-26T15:13:12Z",
+    "scannedAt": "2026-12-26T15:20:12Z",
     "pages": [
         {
             "number": 1,
@@ -44,15 +44,15 @@
     ],
     "history": [
         {
-            "at": "2026-12-26T15:13:12Z",
+            "at": "2026-12-26T15:20:12Z",
             "what": "Scanned 4 pages"
         },
         {
-            "at": "2026-12-26T15:15:59Z",
+            "at": "2026-12-26T15:20:58Z",
             "what": "Catalogue entry drafted by Sarvam 105B"
         },
         {
-            "at": "2026-12-26T15:15:59Z",
+            "at": "2026-12-26T15:20:58Z",
             "what": "Read and ready"
         }
     ],
@@ -62,7 +62,7 @@
     "checkedByPerson": false,
     "uncheckedDraft": {
         "title": {
-            "value": "Aananthabodhini",
+            "value": "Ananda Bodhini",
             "quote": "ஆனந்தபோதினி",
             "page": 1,
             "found": true
@@ -75,18 +75,18 @@
         },
         "date": {
             "value": "16 July 1920",
-            "quote": "16 ஜூலை 1920",
-            "page": 0,
-            "found": false
+            "quote": "16 உ",
+            "page": 1,
+            "found": true
         },
         "kind": "Periodical",
         "subjects": [
             "Tamil periodical",
-            "Hindu almanac",
-            "Subscription appeal",
-            "Religious essays",
-            "Madras press"
+            "Almanac",
+            "Editorial",
+            "Devotional text",
+            "Subscription appeal"
         ],
-        "summary": "A Tamil religious and literary monthly magazine's fifth-anniversary editorial, subscription appeal, and a Hindu almanac for August 1920."
+        "summary": "This issue contains a devotional opening, an editorial celebrating the fifth year of the Ananda Bodhini periodical and requesting subscriptions, a philosophical article on the value of periodicals and sermons, and a Tamil almanac (panchangam) for August–September 1920."
     }
 }
