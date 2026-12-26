@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { Ledger, plan, pagesInZip } from "../src/rules.js";
+import { networkOf, Ledger, plan, pagesInZip } from "../src/rules.js";
 
 const enc = (o) => new TextEncoder().encode(JSON.stringify(o));
 class KV extends Map { put(k, v) { this.set(k, v); } list({ prefix }) { return [...this].filter(([k]) => k.startsWith(prefix)); } }
@@ -35,6 +35,10 @@ test("refused requests from many forged IDs lock nobody out", () => {
   const l = new Ledger(new KV(), { device: 100, network: 120, total: 200 }), t = new Date("2026-12-26T10:00:00Z");
   for (let i = 0; i < 500; i++) { l.spend(`x${i}`, "bad", 50, t); l.refund(`x${i}`, "bad", 50, t); }
   assert.equal(l.spend("honest", "home", 100, t), null);
+});
+test("IPv6 addresses of one home are one network", () => {
+  assert.equal(networkOf("2401:4900:0012:3400:aaaa::1"), networkOf("2401:4900:12:3400:1:2:3:4")); assert.notEqual(networkOf("2401:4900:12:3401::1"), networkOf("2401:4900:12:3400::1"));
+  assert.equal(networkOf("2401::1"), "2401:0:0:0"); assert.equal(networkOf("49.36.1.2"), "49.36.1.2");
 });
 test("a resent upload finds its job", () => {
   const l = new Ledger(new KV(), {}); l.own("j1", "a", "k"); assert.equal(l.resent("a", "k"), "j1"); assert.equal(l.resent("b", "k"), undefined); assert.equal(l.resent("a", ""), undefined);

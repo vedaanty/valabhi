@@ -74,6 +74,7 @@ class TextTest {
     @Test fun `model chatter is dropped or refused`() {
         assertEquals("Part 1.", Text.withoutChatter("Here is the translation of the given Marathi text to English:\n\nPart 1."))
         assertNull(Text.withoutChatter("The translation of the input text \"सम्पादक\" from English to Nepali is \"editor\"."))
+        listOf("Here is the translation: Editor", "The input text \"सम्पादक\" means editor.", "• The correct translation is: Bhau Ramchandra Katkar").forEach { assertNull(Text.withoutChatter(it), it) }
         assertEquals("Here is the house.", Text.withoutChatter("Here is the house."))
     }
     @Test fun `real sentences about translation survive`() = listOf(
@@ -124,7 +125,7 @@ class StoreTest {
     @Test fun `search finds original and english`() {
         val s = Store(tempDir()); val i = s.sample()
         s.saveText(i.id, 1, PageText(1, listOf(Block("a", "paragraph", "शहर में प्लेग फैला", english = "The plague spread in the city"))))
-        assertEquals(1, s.search("प्लेग").size); assertEquals(1, s.search("PLAGUE").size); assertEquals(0, s.search("xyz").size)
+        assertEquals(1, s.search("प्लेग").size); assertEquals(1, s.search("PLAGUE").size); assertEquals(0, s.search("xyz").size); assertEquals(1, s.search("plag-ue").size)
     }
 }
 

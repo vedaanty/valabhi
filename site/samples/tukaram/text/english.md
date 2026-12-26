@@ -16,13 +16,13 @@ Vishnu Parshuram Shastri Pandit, with the help of Shankar Pandurang Pandit, M.A.
 
 V. 1
 
-She
+ती
 
 It will be published in two parts.
 
 Part 1.
 
-(This includes Tukaram's life, the story of the manuscripts from which the work was copied, and the 1247 abhangs.)
+(This includes Tukaram's life, the story of the manuscripts from which the work was edited, and the 1247 abhangs.)
 
 In Mumbai
 
@@ -48,19 +48,19 @@ The year is 1861.
 
 , The Abhangs of Shri Tukaram Maharaj.
 
-The owner of Induprakash printing press, having obtained copies from Talegaon, Dehu, Pandharpur, and Kadus, and after conducting research, has now published the book. We ourselves have seen it in Dehu, and it is considered pure and suitable for everyone to acquire. Date: Falgun Vadya 5, Shaka 1790  
-In the year of the glorious name.
+The owner of Induprakash printing press, having obtained copies from Talegaon, Dehu, Pandharpur, and Kadus, and after conducting research, has now published the book. We have personally seen it in Dehu, and it is considered authentic and suitable for everyone to acquire. Date: Falgun Vadya 5, Shake 1790  
+In the year of Vibhavanamasa.
 
-• The correct translation is: Bhau Ramchandra Katkar, a resident of Solapur,  
-by himself.
+*[Not translated]* • सही भाऊरामचंद्र काटकर सोलापुरकर,
+दस्तुरखुद्द.
 
 ---
 
 **Page 3**
 
-## The biography of Shri Tukaram Baba.
+## The life of Shri Tukaram Baba.
 
-In the lineage of saints, a man like Tukaram, who was a devoted and extremely renowned devotee of God, was quite rare. About eight kosas from Pune is a medium-sized, vast village called Dehu, where his ancestors resided. He belonged to the Shudra caste, meaning he was a Kunbi, and was involved in the business of transporting grains, groceries, and other goods from one place to another, and also engaged in the trade of goods. The main deity worshipped in his family was Vithoba of Pandharpur. The story of his ancestors, along with the seven previous saints, can be found in the Mahipati's Bhaktilaamrit and other texts, which suggests that they were mostly devotees of God. Tukaram was born in Dehu in the year 1530 of the Shalivahana era, and he passed away in secret on the first watch of the morning on the second Monday of the month of Phalgun in the year 1571 of the Shalivahana era, at the age of 42.
+In the lineage of saints of the past, it has become very rare to find a man as selfless and devoted to God as Tukaram, and extremely renowned. About eight kosas from Pune is a medium-sized, vast village called Dehu, where his ancestors resided. He belonged to the Shudra caste, meaning he was a Kunbi, and was engaged in the profession of carrying grains, groceries, and other goods from one place to another, and also engaged in the trade of goods. The main deity of their clan was Lord Vitoba of Pandharpur. The story of his ancestors, along with the seven men before Tukaram, is found in the Mahipati's Bhaktililamrita and other texts, which suggests that they were mostly devotees of God. Tukaram was born in Dehu in the year 1530 of the Shalivahana era, and he passed away in secret on the first watch of the morning, on a Monday in the month of Phalgun, in the year 1571 of the Shalivahana era, at the age of 42.
 
 The following biography of Tukaram is based on the abhangas he wrote about himself at various places in his gathas, and to reconcile the factual account in these abhangas.
 
@@ -78,13 +78,13 @@ In copies found at Dehu, Talegaon, and Pandharpur (see Abhang 1609), "Gupta" is 
 
 (2)
 
-Mahipati has taken assistance from Tukaram's biography written in Bhaktilaamrita, the legends passed down through the lineage of Tukaram and other saints, and also some independent stories from Bhaktilaamrita.
+Mahipati has taken assistance from Tukaram's biography written in Bhaktilaamrit, the legends that have been passed down through the lineage of Tukaram and other saints, and also some independent stories from Bhaktilaamrit.
 
-Before writing this biography, it is appropriate and necessary to write a little about Tukaram's ancestors. His eighth ancestor, Purush Vishwambhar, was from Tukaram. Even before him, the family deity was Vithoba, and the tradition of going to Pandharpur for pilgrimage had been followed. However, from the time of Vishwambhar, the devotion to Vithoba increased in the family, and the temple of Vithoba in Dehu, which exists today, was also built during Vishwambhar's time. Therefore, I will narrate the rest of the story from then onwards.
+Before writing about this character, it is appropriate and necessary to write a little about Tukaram's ancestors. His eighth ancestor, Purush Vishwambhar, was from Tukaram. Even before him, the family deity in his lineage was Vithoba, and the tradition of going to Pandharpur for pilgrimage had been followed. However, from the time of Vishwambhar, the devotion to Vithoba increased in that family, and the temple of Vithoba in Dehu, which exists today, was also built during Vishwambhar's time. Therefore, I will narrate the rest of the story from then onwards.
 
-There is no information available about the birth and childhood of Vishwambhar. Since his father passed away when he was young, his family consisted of only two people: him and his mother. Vishwambhar was engaged in a traditional business, and he had a deep affection for saints and devotion to God. Later, he got married and started a family. He would often spend a significant amount of money on the well-being of saints and would gather the villagers every night to sing devotional songs with a sincere heart.
+There is no information available about the birth and childhood of Vishwambhar. Since his father passed away when he was young, his family consisted of only two people: him and his mother. Vishwambhar was involved in a traditional business, which he managed with great care, and he had a deep affection for saints and devotion to God. Later, he got married and started a family. He would often spend a significant amount of money on the expenses of the saints and would gather the villagers every night to sing devotional songs with a sincere heart.
 
-Seeing that her son was capable of undertaking the pilgrimage to Shirdi, Vishwambhar's mother, on the day of Kartik Shuddha Ekadashi, suggested to him that he should not abandon the tradition of his family, which had been going to Pandharpur for generations. This would not only make his life successful but also help him attain spiritual enlightenment. Vishwambhar was a naturally loving devotee, and he found this suggestion very appropriate. With great enthusiasm, he set out to undertake the pilgrimage.
+Seeing that her son was capable of undertaking the pilgrimage to Shirdi, Vishwambhar's mother, on the day of Kartik Shuddha Ekadashi, suggested to him that he should not abandon the tradition of his family, which had been going to Pandharpur for generations. This would not only make his life successful but also help him attain spiritual enlightenment. Vishwambhar was a naturally loving devotee, and he found this suggestion very appropriate, and with great enthusiasm, he set out to undertake the pilgrimage.
 
 Upon arriving there, a large gathering of devotees, shrines dedicated to Vithoba and other deities, the vast banks of the sacred Bhima or Chandrabhaga river, the wonderful stories of the tradition of many boundless devotees of Vithoba like Pundalik and Namdev, their divine and enchanting places, the enthusiasm in the temples, and the immense love of all people for Vithoba's Khumai – all these things left a complete and lasting imprint of devotion to God on Vishwambhar's tender and loving heart. After staying in Pandharpur for five days, Vishwambhar returned to Dehu. Upon returning home, he happily informed his mother about everything and decided to undertake the pilgrimage to Pandharpur on the Ekadashi of every fortnight. Accordingly, he completed sixteen journeys, meaning a round trip, on the Ekadashi of Jyeshtha Vadya.
 

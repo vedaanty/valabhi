@@ -128,7 +128,7 @@ class Store(private val root: File, private val now: () -> String = { Instant.no
             item.pages.mapNotNull { p ->
                 val t = text(item.id, p.number) ?: return@mapNotNull null
                 t.blocks.asSequence().flatMap { sequenceOf(Text.plain(it.text), it.english?.let(Text::plain)) }.filterNotNull()
-                    .firstNotNullOfOrNull { snippet(it, q) }?.let { Hit(item, p.number, it) }
+                    .firstNotNullOfOrNull { snippet(it, q) ?: snippet(it.replace("-", ""), q.replace("-", "")) }?.let { Hit(item, p.number, it) }
             }
         }
     }

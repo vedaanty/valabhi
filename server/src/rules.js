@@ -9,6 +9,18 @@ const bad = (message) => new HttpError(400, "BAD_REQUEST", message);
 
 const LANGUAGES = /^(hi|bn|mr|te|ta|gu|ur|kn|od|ml|pa|as|mai|sa|ne|kok|sd|doi|ks|mni|brx|sat|en)-IN$/;
 
+/** The date in India, where the daily limits turn over. */
+export const indiaDay = (now) => new Date(now.getTime() + 5.5 * 3600_000).toISOString().slice(0, 10);
+
+/** One home or phone is given a whole IPv6 /64, so its addresses count as one network. */
+export function networkOf(ip) {
+  if (!ip.includes(":") || ip.includes(".")) return ip;
+  const [head, tail] = ip.toLowerCase().split("::");
+  const left = head ? head.split(":") : [], right = tail ? tail.split(":") : [];
+  const all = tail === undefined ? left : [...left, ...Array(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right];
+  return all.slice(0, 4).map((x) => x.replace(/^0+(?=.)/, "")).join(":");
+}
+
 /** Counts files in a ZIP from its directory, and refuses anything but page images. */
 export function pagesInZip(b) {
   const v = new DataView(b.buffer, b.byteOffset, b.byteLength);
@@ -85,7 +97,7 @@ export function plan(method, path, body, pages, query) {
 /** Daily spending caps. [kv] needs get, put, delete and list. Days turn over at midnight in India. */
 export class Ledger {
   constructor(kv, limits) { this.kv = kv; this.limits = limits; }
-  day(now) { return new Date(now.getTime() + 5.5 * 3600_000).toISOString().slice(0, 10); }
+  day(now) { return indiaDay(now); }
   get(k) { return this.kv.get(k) ?? 0; }
 
   /**

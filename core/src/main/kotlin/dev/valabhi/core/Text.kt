@@ -80,9 +80,10 @@ object Text {
     fun numbers(s: String): Set<String> = Regex("\\d+").findAll(latinDigits(s)).map { it.value.trimStart('0') }.toSet()
 
     private val preambleRe = Regex("(?i)^\\W*here('s| is) (the|a|an)?\\s*(english )?translation\\b.*:\\s*$")
-    private val chatterRe = Regex("(?i)\\btranslation of the (input|given|provided) (text|word|phrase|sentence)\\b")
+    private val chatterRe = Regex("(?i)\\btranslation of the (input|given|provided) (text|word|phrase|sentence)\\b" +
+        "|\\bthe input text\\b|\\b(correct|english|literal) translation (is|would be)\\s*:|^\\W*here('s| is) the (english )?translation\\s*:")
 
-    /** Drops a model's "Here is the translation:" line. Null if the reply is only talk about the text. */
+    /** Drops a model's "Here is the translation:" line. Null if the reply is still talk about the text. */
     fun withoutChatter(s: String): String? {
         val rest = if (preambleRe.containsMatchIn(s.lineSequence().first())) s.lines().drop(1).joinToString("\n").trim() else s
         return rest.takeIf { it.isNotEmpty() && !chatterRe.containsMatchIn(it) }

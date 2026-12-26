@@ -1,5 +1,5 @@
 {
-    "id": "96736612-635b-4a4b-bd80-ad7d0d6e43a2",
+    "id": "2f4858a4-9f9c-4643-9cb4-8c5db4cebaff",
     "title": "Poems of Tukaram",
     "creator": "",
     "date": "",
@@ -7,7 +7,7 @@
     "languageCode": "mr-IN",
     "rights": "Published 1869. The Library of Congress is unaware of any copyright restrictions.",
     "notes": "",
-    "scannedAt": "2026-12-26T15:11:18Z",
+    "scannedAt": "2026-12-26T15:28:11Z",
     "pages": [
         {
             "number": 1,
@@ -44,15 +44,15 @@
     ],
     "history": [
         {
-            "at": "2026-12-26T15:11:18Z",
+            "at": "2026-12-26T15:28:11Z",
             "what": "Scanned 4 pages"
         },
         {
-            "at": "2026-12-26T15:11:37Z",
+            "at": "2026-12-26T15:28:30Z",
             "what": "Catalogue entry drafted by Sarvam 105B"
         },
         {
-            "at": "2026-12-26T15:11:37Z",
+            "at": "2026-12-26T15:28:30Z",
             "what": "Read and ready"
         }
     ],
@@ -62,13 +62,13 @@
     "checkedByPerson": false,
     "uncheckedDraft": {
         "title": {
-            "value": "Tukaramababyachya abhanganchi gatha.",
-            "quote": "तुकारामबाबाच्या अभंगांची गाथा.",
+            "value": "Tukārāma, Baba cā abhaṅgān cī gāthā.",
+            "quote": "तुकारामबाबाच्या अभंगांची गाथा",
             "page": 1,
             "found": true
         },
         "creator": {
-            "value": "Vishnu Parashuram Shastri Pandit",
+            "value": "Viṣṇu Paraśurām Śāstrī Paṇḍit",
             "quote": "विष्णु परशुराम शास्त्री पंडित",
             "page": 1,
             "found": true
@@ -81,12 +81,12 @@
         },
         "kind": "Book",
         "subjects": [
-            "Tukaram",
-            "Abhangas",
-            "Biography",
             "Marathi literature",
-            "Devotional poetry"
+            "Abhangas",
+            "Tukaram",
+            "Biography",
+            "19th-century print"
         ],
-        "summary": "A printed Marathi text containing the biography and selected devotional verses (abhangas) of the saint Tukaram, with editorial notes and printing details."
+        "summary": "These pages contain a 19th-century Marathi edition of Tukaram's abhangas, including a biography, textual notes, and the beginning of a hagiographic account of his ancestors."
     }
 }

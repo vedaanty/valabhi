@@ -1,6 +1,6 @@
 // Holds the Sarvam key and caps what the app can spend. Pages pass through; nothing is stored or logged.
 import { DurableObject } from "cloudflare:workers";
-import { BOUNDARY, Ledger, plan, pagesInZip, HttpError } from "./rules.js";
+import { BOUNDARY, indiaDay, networkOf, Ledger, plan, pagesInZip, HttpError } from "./rules.js";
 
 const SARVAM = "https://api.sarvam.ai";
 
@@ -51,7 +51,7 @@ export default {
         const before = await meter.resent(device, key);
         if (before) return Response.json({ job_id: before, status: "pending" });
       }
-      const network = paise ? await hash(`${new Date().toDateString()}|${request.headers.get("cf-connecting-ip") ?? "local"}`) : "";
+      const network = paise ? await hash(`${indiaDay(new Date())}|${networkOf(request.headers.get("cf-connecting-ip") ?? "local")}`) : "";
       if (paise) {
         const refusal = await meter.spend(device, network, paise);
         if (refusal) return reply(429, "DAILY_LIMIT", refusal, { "X-Valabhi-Limit": "daily" });
