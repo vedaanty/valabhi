@@ -194,6 +194,11 @@ class PipelineTest {
         onePage(ParsedBlock("t", "<table><tr><td>क</td><td>ख</td></tr></table>", "table")); pipe.process(i.id)
         assertEquals(listOf(listOf("E:क", "E:ख")), Text.tableRows(store.text(i.id, 1)!!.blocks[0].english!!))
     }
+    @Test fun `one refused cell does not cost the table`() = runBlocking {
+        val i = store.sample(); api.onTranslate = { if ("ख" in it) throw SarvamException(SarvamException.Kind.REJECTED, "x") else "E:$it" }
+        onePage(ParsedBlock("t", "<table><tr><td>क</td><td>ख</td></tr></table>", "table")); pipe.process(i.id)
+        assertEquals(listOf(listOf("E:क", "ख")), Text.tableRows(store.text(i.id, 1)!!.blocks[0].english!!))
+    }
     @Test fun `two runs at once do the work once`() = runBlocking {
         val i = store.sample(3)
         kotlinx.coroutines.coroutineScope { repeat(3) { launch(kotlinx.coroutines.Dispatchers.Default) { pipe.process(i.id) } } }

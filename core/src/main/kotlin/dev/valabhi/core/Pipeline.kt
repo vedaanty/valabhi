@@ -229,7 +229,10 @@ class Pipeline(
             } else ""
             val lines = reply.lines().map { it.trim() }
             if (lines.size == g.size && lines.none { it.isEmpty() }) g.zip(lines).toMap(out)
-            else g.forEach { out[it] = passage(it, item, memory) }
+            else g.forEach { cell ->
+                // An abbreviation the translator refuses stays as printed; it must not cost the rest of the table.
+                try { out[cell] = passage(cell, item, memory) } catch (e: SarvamException) { if (e.kind != SarvamException.Kind.REJECTED) throw e }
+            }
         }
         return out
     }
