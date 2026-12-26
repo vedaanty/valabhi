@@ -1,0 +1,136 @@
+{
+    "number": 4,
+    "blocks": [
+        {
+            "id": "p4-b1",
+            "tag": "header",
+            "text": "सख्या १ ] सरस्वती २१",
+            "box": [
+                0.0013803451,
+                0.007170759,
+                0.9809753,
+                0.065920755
+            ],
+            "english": "Number 1] Saraswati 21",
+            "translationFailed": false
+        },
+        {
+            "id": "p4-b2",
+            "tag": "paragraph",
+            "text": "१७६७, १७७९, १७९४ और १८२२ ईसवो में आपने\nविशेष पराक्रम दिखाया ।",
+            "box": [
+                0.0030007502,
+                0.07366072,
+                0.47636908,
+                0.12779018
+            ],
+            "english": "You showed great strength in 1767, 1779, 1794 and 1822.",
+            "translationFailed": false
+        },
+        {
+            "id": "p4-b3",
+            "tag": "paragraph",
+            "text": "१७९४ ईसवी के स्फोट में पिघले हुए पत्थरों\nकी एक धारा विस्यूवियस ने निकाली। वह १२\nसे ४० फुट तक गहरी थी। टोरी झल ग्रेको नामक\nनगर को तबाह करके वह ३५० फुट तक समुद्र में\nचली गई। समुद्र में प्रवेश के समय वह १,२००\nफुट चौड़ी थी। १८२२ ई० के स्फोट में धुंवें के\nविशाल स्तम्भ १०,००० फुट तक आकाश में उड़े।\n१८५५ में चट्टानों के टुकड़े ४,००० फुट तक ऊंचे\nउड़े और स्फोट के समय ऐसो घोर गड़गड़ाहटें\nहुईं कि लोगों का कलेजा काँप उठा और वे सब\nनेपल्स को भग गये ।",
+            "box": [
+                0.0,
+                0.1266741,
+                0.47861966,
+                0.40904018
+            ],
+            "english": "In the 1794 eruption, a stream of molten rock spewed out of the volcano, reaching depths of 12 to 40 feet. It devastated the town of Torri Zale Greco and flowed into the sea for 350 feet. At the point of entry into the sea, it was 1,200 feet wide. In the 1822 eruption, massive columns of smoke soared up to 10,000 feet into the sky. In 1855, pieces of rock flew up to 4,000 feet high, and the eruption produced such intense rumblings that people's hearts trembled, and they all fled to Naples.",
+            "translationFailed": false
+        },
+        {
+            "id": "p4-b4",
+            "tag": "paragraph",
+            "text": "कुछ दिन से विस्यूवियस की ज्वाला-वमन\nकरने की शक्ति क्षीण सी हो गई थी। परन्तु यह\nक्षीणता जाती रही है। अब फिर आपने विकराल\nरूप धारण किया है। फिर आप आग, पानी, ईंट,\nपत्थर बरसाने लगे हैं। यह अद्भुत तमाशा देखने\nके लिए दूर दूर से लोग नेपल्स को जा रहे हैं।\nविस्यूवियस के पास एक यन्त्रशाला स्थापित है ।\nवहां इसकी अग्निलीला की दिनचर्या रक्खी जाती\nहै और जो जो दृश्य दिखलाई पड़ते हैं उनका वैज्ञा-\nनिक विचार किया जाता है। १८८० ईसवी से,\nवहां, तार के रस्सों की रेल निकाली गई है। यह\nरेल विस्यूवियस के मुख से १५० गज़ तक चली\nगई है। इसी रेल पर लोग इस ज्वलन्तदेव के दर्शन\nकरने जाते हैं।",
+            "box": [
+                7.5018755E-4,
+                0.40848213,
+                0.4816204,
+                0.76785713
+            ],
+            "english": "For a few days, the power of the volcano to spew flames and vomit had become weak. However, this weakness has been fading, and now it has once again taken a fierce form. It has started raining fire, water, bricks, and stones. People from far and wide are traveling to Naples to witness this amazing spectacle. A workshop is established near the volcano, where its daily rituals of fire are recorded, and the various scenes that appear are scientifically analyzed. Since 1880, a ropeway has been installed there, stretching 150 yards from the mouth of the volcano. People travel on this ropeway to catch a glimpse of this fiery deity.",
+            "translationFailed": false
+        },
+        {
+            "id": "p4-b5",
+            "tag": "paragraph",
+            "text": "हरक्युलैनियम और पाम्पिपाई, जिनको विस्यू-\nवियस ने १५ हाथ पृथ्वी के नीचे गाड़ दिया था\nऔर बहुत ढूंढ़ने पर भी जिनका कोई निशान\nनहीं मिलता था, अब ज़मीन से खोद कर निकाले\nगये हैं। हरक्युलैनियम एक छोटा सा नगर है;\nपरन्तु पाम्पिपाई बहुत बड़ा है। एक कुवां खोदते\nसमय पाम्पिपाई का पहले पहल १७४८ ईसवी में\nपता लगा। तब से बराबर उसकी खुदाई और\nखोज हो रही है। विस्यूवियस से यह कोई एक",
+            "box": [
+                7.5018755E-4,
+                0.765625,
+                0.4816204,
+                1.0
+            ],
+            "english": "Herculaneum and Pompeii, which were buried 15 feet beneath the earth by the volcano Vesuvius and remained untraced even after extensive searches, have now been excavated from the ground. Herculaneum is a small town, while Pompeii is much larger. Pompeii was first discovered in 1748 AD during the excavation of a well. Since then, it has been continuously excavated and explored. This is not the only one from Vesuvius.",
+            "translationFailed": false
+        },
+        {
+            "id": "p4-b6",
+            "tag": "paragraph",
+            "text": "ही मील दूर है। उसके मकान, उसके मन्दिर,\nऔर उसकी नाटकशालायें आदि इमारतें सब जैसी\nकी तैसी निकली हैं। उनमें रक्खा हुआ सामान\nभी बहुत सा निकला है। मनुष्यों की ठठरियां भी\nपाई गई हैं । १८०० वर्ष के पहले रोमन लोगों के\nइतिहास को पाम्पिपाई ने प्रत्यक्ष कर दिया है।\nइस पर अनेक पुस्तकें लिखी गई हैं और अब तक\nलिखी जा रही हैं। इनमें लिखे गये वर्णन बहुतही\nमनोरञ्जक हैं। उस समय इटलोवालों के मकान\nकैसे थे; उनके रहने को रोति कैसी थी ; उनके\nघरों में किस प्रकार का सामान रहता था; उनके\nआमोद प्रमोद किस प्रकार के थे—इत्यादि बातों\nका पता पाम्पियाई से खूब लगा है। कभी कभी\nबुराई से भी भलाई निकलती है। विस्यूवियस के\nस्फोट से यदि पाम्पिपाई दब न जाता तो प्रायः\nदो हज़ार वर्ष पोछे अपने पूर्वरूप में वह क्यों\nदिखलाई देता ?",
+            "box": [
+                0.49512377,
+                0.07421875,
+                0.9789947,
+                0.5139509
+            ],
+            "english": "It is miles away. Its houses, its temples, and its theaters, etc., all remain as they were. A great deal of the stored goods has also been found. Human remains have also been discovered. Pompeii has directly revealed the history of the Romans before 1800 AD. Many books have been written on it, and are still being written. The descriptions written in them are very entertaining. Pompeii has revealed a lot about what the houses of the Italians were like at that time, what their living conditions were like, what kind of things they had in their homes, and what their pleasures were like. Sometimes good comes out of evil. If Pompeii had not been buried by the eruption of Vesuvius, why would it have remained in its original form for almost two thousand years?",
+            "translationFailed": false
+        },
+        {
+            "id": "p4-b7",
+            "tag": "section-title",
+            "text": "जापान की स्त्रियां ।",
+            "box": [
+                0.6099025,
+                0.54408485,
+                0.87997,
+                0.577567
+            ],
+            "english": "The women of Japan.",
+            "translationFailed": false
+        },
+        {
+            "id": "p4-b9",
+            "tag": "paragraph",
+            "text": "प्रान्त महासागर में कई एक द्वीप\nमिलकर जापान कहलाते हैं।\nजापान की राजधानी टोकियो\nहै। सब द्वीप हमारे मदरास हाते\nसे कुछ बड़े होंगे। उनका विस्तार",
+            "box": [
+                0.5086272,
+                0.5926339,
+                0.9834959,
+                0.71372765
+            ],
+            "english": "The province of the Pacific Ocean consists of several islands collectively known as Japan. The capital of Japan is Tokyo. All the islands are slightly larger than our Madras Strait. Their extent",
+            "translationFailed": false
+        },
+        {
+            "id": "p4-b10",
+            "tag": "paragraph",
+            "text": "१,५०,००० चौरस मील है। जापान ने कलाकौशल में,\nव्यापार में, विद्या में, समाजिक सुधार में, युद्ध और\nसमुद्रयान-विद्या में आश्चर्य्य-कारक उन्नति की है ।\nयह सब उन्नति उसने कोई पचास ही साठ वर्ष में\nकर डाली है। इस समय, एशिया में, जापान बड़ा\nशक्तिशाली राज्य है। वहां कलाकौशल सीखने के\nलिए इस देश से, प्रति वर्ष, दो एक युवा पुरुष जाते\nहैं। अंगरेज़ भी वहां युद्धविद्या सीखने जाने लगे हैं।",
+            "box": [
+                0.5003751,
+                0.71372765,
+                0.98574644,
+                0.91796875
+            ],
+            "english": "Japan has made remarkable progress in craftsmanship, trade, education, social reform, and the arts of war and navigation. It has achieved all this progress in just fifty to sixty years. Currently, Japan is a highly powerful nation in Asia. Every year, one or two young men from this country travel to Japan to learn craftsmanship. The British have also started going there to learn the art of war.",
+            "translationFailed": false
+        },
+        {
+            "id": "p4-b11",
+            "tag": "paragraph",
+            "text": "जापानियों का रङ्ग कुछ पीलापन लिए हुए\nहोता है। उनके बाल काले और सोधे होते हैं; डाढ़ी\nके बाल बहुत नहीं बढ़ते । गालों की हड्डियां उभड़ी",
+            "box": [
+                0.5003751,
+                0.91852677,
+                0.9842461,
+                0.999442
+            ],
+            "english": "The Japanese have a slightly yellowish complexion. Their hair is black and well-groomed, with very little to no beard hair. The cheekbones are prominent.",
+            "translationFailed": false
+        }
+    ],
+    "failed": false
+}
