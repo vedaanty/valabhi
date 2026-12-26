@@ -55,7 +55,7 @@ class PdfWriter(out: OutputStream, title: String, author: String, language: Stri
 
     /** Document AI locates blocks, not lines, so lines are spread evenly over the block's box. */
     private fun layer(block: Block, w: Double, h: Double): String {
-        val text = Text.plain(block.text)
+        val text = Text.printed(block.text).filterNot { it.isSurrogate() } // one code per UTF-16 unit cannot carry a pair
         if (text.isBlank()) return ""
         val box = block.box.takeIf { it.size == 4 } ?: listOf(0.05f, 0.05f, 0.95f, 0.95f)
         val bw = (box[2] - box[0]) * w; val bh = (box[3] - box[1]) * h
@@ -63,7 +63,8 @@ class PdfWriter(out: OutputStream, title: String, author: String, language: Stri
         val paragraphs = text.lines().filter { it.isNotBlank() }
         val guess = ceil(sqrt(text.length * 0.55 * bh / bw)).toInt().coerceIn(1, 200)
         val perLine = ceil(text.length.toDouble() / guess).toInt().coerceAtLeast(8)
-        val lines = paragraphs.flatMap { wrap(it, perLine) }
+        // Document AI keeps printed line breaks; only a block returned as one long line needs a guess.
+        val lines = if (paragraphs.size > 1) paragraphs.map { it.trim() + " " } else paragraphs.flatMap { wrap(it, perLine) }
         val step = bh / lines.size
         val size = (step * 0.8).coerceIn(1.0, 72.0)
         return buildString {

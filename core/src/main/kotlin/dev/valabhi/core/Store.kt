@@ -11,6 +11,8 @@ import java.time.temporal.ChronoUnit
 import java.util.UUID
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
 data class NewPage(val width: Int, val height: Int, val open: () -> InputStream)
 data class Hit(val item: Item, val page: Int, val snippet: String)
@@ -23,19 +25,21 @@ class Store(private val root: File, private val now: () -> String = { Instant.no
 
     init {
         root.mkdirs()
-        // A folder without item.json is a capture that never finished being saved.
-        root.listFiles { f -> f.isDirectory }?.forEach { if (!File(it, "item.json").exists()) it.deleteRecursively() }
+        // An old folder without item.json is a capture that never finished; a new one may still be saving.
+        root.listFiles { f -> f.isDirectory }?.forEach { if (!File(it, "item.json").exists() && System.currentTimeMillis() - it.lastModified() > STALE_MS) it.deleteRecursively() }
         state.value = root.listFiles { f -> f.isDirectory }.orEmpty().mapNotNull { dir ->
             runCatching { ArchiveJson.decodeFromString<Item>(File(dir, "item.json").readText()) }.getOrNull()?.takeIf { it.id == dir.name }
         }.sortedByDescending { it.createdAt }
     }
+
+    companion object { private const val STALE_MS = 3_600_000L }
 
     fun folder(id: String) = File(root, id)
     fun pageFile(id: String, page: PageRef) = File(folder(id), page.image)
     fun get(id: String): Item? = state.value.firstOrNull { it.id == id }
 
     fun create(title: String, language: Language, type: ContentType, style: TranslationStyle, pages: List<NewPage>): Item {
-        require(pages.isNotEmpty())
+        require(pages.isNotEmpty() && pages.all { it.width > 0 && it.height > 0 })
         val id = UUID.randomUUID().toString()
         val dir = folder(id)
         try {
@@ -50,11 +54,11 @@ class Store(private val root: File, private val now: () -> String = { Instant.no
                         out.fd.sync()
                     }
                 }
-                PageRef(i + 1, name, sha.digest().hex(), p.width, p.height)
+                PageRef(i + 1, name, sha.digest().hex(), p.width, p.height, File(dir, name).length())
             }
             val at = now()
             val item = Item(id, title.trim().ifEmpty { "Untitled" }, language.code, type, style, at, pages = refs,
-                batches = batchesFor(refs.size), history = listOf(HistoryEvent(at, "Scanned ${refs.size} ${if (refs.size == 1) "page" else "pages"}")))
+                batches = batchesFor(refs), history = listOf(HistoryEvent(at, "Scanned ${refs.size} ${if (refs.size == 1) "page" else "pages"}")))
             synchronized(lock) {
                 write(File(dir, "item.json"), ArchiveJson.encodeToString(Item.serializer(), item))
                 state.value = (state.value + item).sortedByDescending { it.createdAt }
@@ -74,6 +78,11 @@ class Store(private val root: File, private val now: () -> String = { Instant.no
         new
     }
 
+    /** Like [update], but null and unchanged unless the item is still on [run]. */
+    fun updateRun(id: String, run: Int, event: String?, change: (Item) -> Item): Item? = synchronized(lock) {
+        if (get(id)?.run != run) null else update(id, event, change)
+    }
+
     fun delete(id: String) = synchronized(lock) {
         state.value = state.value.filter { it.id != id }
         folder(id).deleteRecursively()
@@ -85,7 +94,7 @@ class Store(private val root: File, private val now: () -> String = { Instant.no
         val old = get(id) ?: return null
         val new = update(id, "Queued to be read again as ${language.english}") {
             it.copy(language = language.code, contentType = type, style = style, status = Status.QUEUED, error = null,
-                run = old.run + 1, batches = batchesFor(it.pages.size), translatedPages = 0)
+                run = old.run + 1, batches = batchesFor(it.pages), translatedPages = 0, draft = null)
         }
         File(folder(id), "text").deleteRecursively()
         File(folder(id), "audio").deleteRecursively()
@@ -133,7 +142,38 @@ class Store(private val root: File, private val now: () -> String = { Instant.no
         return (if (from > 0) "…" else "") + text.substring(from, to).replace('\n', ' ') + if (to < text.length) "…" else ""
     }
 
-    private fun batchesFor(pages: Int) = (1..pages step BATCH_PAGES).map { Batch(it, minOf(BATCH_PAGES, pages - it + 1)) }
+    private fun batchesFor(pages: List<PageRef>): List<Batch> {
+        val out = mutableListOf<Batch>()
+        var size = 0L
+        for (p in pages) {
+            val last = out.lastOrNull()
+            if (last == null || last.count == BATCH_PAGES || size + p.bytes > BATCH_BYTES) { out += Batch(p.number, 1); size = p.bytes }
+            else { out[out.lastIndex] = last.copy(count = last.count + 1); size += p.bytes }
+        }
+        return out
+    }
+
+    /** Every translation bought for this item, so an interruption or a second run never pays for it again. */
+    fun memory(id: String) = Memory(File(folder(id), "cache/english.jsonl"))
+
+    class Memory(private val file: File) {
+        @Serializable private data class Line(val k: String, val v: String)
+        private val known = java.util.concurrent.ConcurrentHashMap<String, String>()
+        init {
+            if (file.exists()) {
+                val text = file.readText()
+                text.lineSequence().forEach { l -> runCatching { Json.decodeFromString(Line.serializer(), l) }.getOrNull()?.let { known[it.k] = it.v } }
+                if (text.isNotEmpty() && !text.endsWith("\n")) file.appendText("\n") // a write cut short
+            }
+        }
+        operator fun get(key: String): String? = known[key]
+        @Synchronized fun put(key: String, value: String) {
+            known[key] = value
+            if (file.parentFile.parentFile?.exists() != true) return // item deleted
+            file.parentFile.mkdirs()
+            file.appendText(Json.encodeToString(Line.serializer(), Line(key, value)) + "\n")
+        }
+    }
 
     private fun write(file: File, text: String) = write(file, text.toByteArray())
     private fun write(file: File, bytes: ByteArray) {

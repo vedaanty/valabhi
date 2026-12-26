@@ -77,33 +77,36 @@ class Exporter(private val store: Store, private val today: () -> String = { Loc
     private fun oneLine(s: String) = s.replace(Regex("[\\r\\n]+"), " ")
 
     fun markdown(item: Item, pages: List<Pair<PageRef, PageText>>, track: Track): String = buildString {
-        append("# ${oneLine(item.title)}\n\n")
+        append("# ${Text.markdown(oneLine(item.title))}\n\n")
         if (track == Track.ENGLISH) append("*Machine translation from ${item.lang.english}. Check against the original before quoting.*\n\n")
         pages.forEach { (p, t) ->
             append("---\n\n**Page ${p.number}**\n\n")
             if (t.failed) append("*This page could not be read.*\n\n")
             t.blocks.forEach { b ->
                 val s = b.on(track)
+                fun line(x: String) = Text.markdown(oneLine(Text.plain(x)))
                 when {
-                    s == null -> append("*[Not translated]* ${Text.plain(b.text)}")
-                    b.kind == BlockKind.TITLE -> append("## ${oneLine(Text.plain(s))}")
-                    b.kind == BlockKind.HEADING -> append("### ${oneLine(Text.plain(s))}")
-                    b.kind == BlockKind.PICTURE -> append("*[Picture, machine description: ${oneLine(Text.plain(s))}]*")
-                    b.kind == BlockKind.TABLE -> {
-                        val rows = Text.tableRows(s)
-                        if (rows.isEmpty()) append(Text.plain(s)) else {
-                            val width = rows.maxOf { it.size }
-                            rows.forEachIndexed { i, r ->
-                                append("| ${(0 until width).joinToString(" | ") { c -> oneLine(r.getOrElse(c) { "" }).replace("|", "\\|") }} |\n")
-                                if (i == 0) append("|${" --- |".repeat(width)}\n")
-                            }
+                    s == null -> append("*[Not translated]* ${Text.markdown(Text.plain(b.text))}")
+                    b.kind == BlockKind.TITLE -> append("## ${line(s)}")
+                    b.kind == BlockKind.HEADING -> append("### ${line(s)}")
+                    b.kind == BlockKind.PICTURE -> append("*[Picture, machine description: ${line(s)}]*")
+                    else -> append(Text.segments(s).joinToString("\n\n") { seg ->
+                        when (seg) {
+                            is Text.Prose -> Text.markdown(Text.flow(seg.text)).replace("\n", "  \n")
+                            is Text.Table -> markdownTable(seg.rows)
                         }
-                    }
-                    else -> append(Text.plain(s))
+                    })
                 }
                 append("\n\n")
             }
         }
+    }
+
+    private fun markdownTable(rows: List<List<String>>): String {
+        val width = rows.maxOf { it.size }
+        return rows.mapIndexed { i, r ->
+            "| ${(0 until width).joinToString(" | ") { c -> Text.markdown(oneLine(r.getOrElse(c) { "" })) }} |" + if (i == 0) "\n|${" --- |".repeat(width)}" else ""
+        }.joinToString("\n")
     }
 
     private fun htmlBlock(b: Block, track: Track): String {
@@ -114,8 +117,12 @@ class Exporter(private val store: Store, private val today: () -> String = { Loc
             BlockKind.HEADING -> "<h4>$body</h4>"
             BlockKind.PICTURE -> "<p class=note>Picture, machine description: $body</p>"
             BlockKind.FURNITURE -> "<p class=note>$body</p>"
-            BlockKind.TABLE -> Text.tableRows(s).let { if (it.isEmpty()) "<p>$body</p>" else "<div class=scroll>${Text.tableHtml(it)}</div>" }
-            BlockKind.BODY -> "<p>$body</p>"
+            BlockKind.TABLE, BlockKind.BODY -> Text.segments(s).joinToString("") { seg ->
+                when (seg) {
+                    is Text.Prose -> "<p>${Text.escape(Text.flow(seg.text)).replace("\n", "<br>")}</p>"
+                    is Text.Table -> "<div class=scroll>${Text.tableHtml(seg.rows)}</div>"
+                }
+            }
         }
     }
 
@@ -123,9 +130,11 @@ class Exporter(private val store: Store, private val today: () -> String = { Loc
         val title = Text.escape(item.title)
         append("<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content=\"width=device-width,initial-scale=1\"><title>$title</title><style>$CSS</style></head><body>")
         append("<a class=skip href=#main>Skip to the document</a><header><h1>$title</h1><dl>")
-        listOf("Language" to item.lang.english, "Creator" to item.creator, "Date" to item.date, "Rights" to item.rights.ifBlank { "Not stated" }, "Notes" to item.notes)
+        listOf("Language" to item.lang.english, "Creator" to item.creator, "Date" to item.date, "Type" to item.kind, "Subjects" to item.subjects.joinToString(", "), "Source" to item.source, "Rights" to item.rights.ifBlank { "Not stated" }, "Notes" to item.notes)
             .filter { it.second.isNotBlank() }.forEach { (k, v) -> append("<dt>$k</dt><dd>${Text.escape(v)}</dd>") }
-        append("</dl><p class=note>Text read by machine from the page images")
+        append("</dl>")
+        if (!item.catalogued) append("<p class=note>This catalogue entry has not been checked by a person.</p>")
+        append("<p class=note>Text read by machine from the page images")
         if (item.needsEnglish) append(" and translated by machine into English")
         append(". Check the image before quoting.</p></header><main id=main>")
         pages.forEach { (p, t) ->
@@ -176,8 +185,10 @@ class Exporter(private val store: Store, private val today: () -> String = { Loc
 data class Description(
     val id: String, val title: String, val creator: String, val date: String, val language: String, val languageCode: String,
     val rights: String, val notes: String, val scannedAt: String, val pages: List<PageRef>, val history: List<HistoryEvent>,
+    val kind: String, val subjects: List<String>, val source: String, val checkedByPerson: Boolean, val uncheckedDraft: CatalogueDraft?,
 ) {
     companion object {
-        fun of(i: Item) = Description(i.id, i.title, i.creator, i.date, i.lang.english, i.language, i.rights, i.notes, i.createdAt, i.pages, i.history)
+        fun of(i: Item) = Description(i.id, i.title, i.creator, i.date, i.lang.english, i.language, i.rights, i.notes, i.createdAt, i.pages, i.history,
+            i.kind, i.subjects, i.source, i.catalogued, i.draft.takeUnless { i.catalogued })
     }
 }

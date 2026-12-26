@@ -46,7 +46,7 @@ enum class Status { QUEUED, READING, TRANSLATING, READY, FAILED }
 enum class Track(val folder: String) { ORIGINAL("original"), ENGLISH("english") }
 
 @Serializable
-data class PageRef(val number: Int, val image: String, val sha256: String, val width: Int, val height: Int)
+data class PageRef(val number: Int, val image: String, val sha256: String, val width: Int, val height: Int, val bytes: Long = 0)
 
 /** One Document AI job: at most [BATCH_PAGES] consecutive pages. [attempt] rises when a job fails, so a retry is a new job. */
 @Serializable
@@ -75,11 +75,29 @@ data class Item(
     val batches: List<Batch> = emptyList(),
     val translatedPages: Int = 0,
     val history: List<HistoryEvent> = emptyList(),
+    /** Machine-written, until [catalogued]. */
+    val draft: CatalogueDraft? = null,
+    /** A person has checked the catalogue entry. */
+    val catalogued: Boolean = false,
+    val kind: String = "",
+    val subjects: List<String> = emptyList(),
+    /** Where a ready-made sample came from. */
+    val source: String = "",
 ) {
     val lang get() = Language.of(language)
     val needsEnglish get() = lang != Language.ENGLISH
     val pagesRead get() = batches.filter { it.done }.sumOf { it.count }
 }
+
+/** A suggested value and the words on the page it rests on. [found] is checked by code, not by the model. */
+@Serializable
+data class Suggestion(val value: String = "", val quote: String = "", val page: Int = 0, val found: Boolean = false)
+
+@Serializable
+data class CatalogueDraft(
+    val title: Suggestion = Suggestion(), val creator: Suggestion = Suggestion(), val date: Suggestion = Suggestion(),
+    val kind: String = "", val subjects: List<String> = emptyList(), val summary: String = "",
+)
 
 @Serializable
 data class Block(
@@ -105,7 +123,9 @@ enum class BlockKind {
             return when {
                 text.contains("<table", ignoreCase = true) -> TABLE
                 t.endsWith("caption") -> BODY
-                t in setOf("image", "photograph", "chart", "diagram", "figure", "picture", "signature", "logo", "stamp") -> PICTURE
+                t in setOf("image", "photograph", "chart", "diagram", "figure", "picture", "signature", "logo", "stamp") ->
+                    // Ornamental lettering is tagged as an image but holds words, not a description.
+                    if (text.length <= 60 && Text.needsEnglish(text)) HEADING else PICTURE
                 t in setOf("header", "footer", "page-number", "folio") -> FURNITURE
                 t in setOf("headline", "chapter-title", "title") -> TITLE
                 t in setOf("section-title", "sub-headline", "heading") -> HEADING
@@ -118,4 +138,7 @@ enum class BlockKind {
 @Serializable
 data class PageText(val number: Int, val blocks: List<Block> = emptyList(), val failed: Boolean = false)
 
-const val BATCH_PAGES = 20
+/** Small batches keep each upload short and show progress sooner. Document AI allows 20. */
+const val BATCH_PAGES = 5
+/** Upload ceiling per batch; the server accepts 25 MB. */
+const val BATCH_BYTES = 18_000_000L

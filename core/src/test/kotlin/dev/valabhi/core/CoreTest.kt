@@ -11,6 +11,7 @@ import java.util.Base64
 import java.util.zip.ZipInputStream
 import javax.imageio.ImageIO
 import kotlin.test.*
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import mockwebserver3.*
 
@@ -23,7 +24,7 @@ fun Store.sample(pages: Int = 1, language: Language = Language.HINDI, title: Str
     create(title, language, ContentType.PRINTED, TranslationStyle.FAITHFUL, List(pages) { NewPage(600, 800) { ByteArrayInputStream(jpeg()) } })
 
 class FakeApi : SarvamApi {
-    val keys = mutableListOf<String>(); val zips = mutableListOf<List<String>>()
+    val keys = mutableListOf<String>(); val zips = mutableListOf<List<String>>(); val bytes = mutableListOf<List<Byte>>()
     var translated = 0; var spoken = mutableListOf<String>()
     var jobStatus = "completed"
     var onTranslate: (String) -> String = { "EN($it)" }
@@ -33,14 +34,18 @@ class FakeApi : SarvamApi {
             ParsedBlock("b1", "शीर्षक", "headline", 1, listOf(.1f, .1f, .9f, .2f)))) })))
     }
     override suspend fun submitParse(zip: File, language: Language, contentType: ContentType, idempotencyKey: String): String {
-        keys += idempotencyKey
+        bytes += zip.readBytes().toList(); keys += idempotencyKey
         zips += ZipInputStream(zip.inputStream()).use { z -> generateSequence { z.nextEntry }.map { it.name }.toList() }
+        submitError?.invoke()
         return "job${keys.size}"
     }
-    override suspend fun parseStatus(jobId: String) = JobStatus(jobStatus)
+    var gone = mutableSetOf<String>()
+    override suspend fun parseStatus(jobId: String): JobStatus { if (jobId in gone) throw SarvamException(SarvamException.Kind.GONE, "gone"); return JobStatus(jobStatus) }
     override suspend fun parseResults(jobId: String) = results(zips[jobId.removePrefix("job").toInt() - 1].size)
     override suspend fun translate(text: String, from: Language, style: TranslationStyle): String { translated++; return onTranslate(text) }
-    override suspend fun speak(text: String, language: Language, pace: Float): ByteArray { spoken += "${language.code}:$text"; return byteArrayOf(1, 2, 3) }
+    var asked = 0; var answer = "{}"; var speakDelay = 0L; var submitError: (() -> Unit)? = null
+    override suspend fun ask(system: String, user: String, schema: kotlinx.serialization.json.JsonObject): String { asked++; return answer }
+    override suspend fun speak(text: String, language: Language, pace: Float): ByteArray { kotlinx.coroutines.delay(speakDelay); spoken += "${language.code}:$text"; return byteArrayOf(1, 2, 3) }
 }
 
 class TextTest {
@@ -51,9 +56,18 @@ class TextTest {
     }
     @Test fun `tables round trip`() {
         val rows = Text.tableRows("<table><thead><tr><th>क्र.</th></tr></thead><tr><td colspan=2>a &amp; b</td><td>5<br/>6</td></tr></table>")
-        assertEquals(listOf(listOf("क्र."), listOf("a & b", "5 6")), rows)
+        assertEquals(listOf(listOf("क्र."), listOf("a & b", "", "5 6")), rows)
         assertEquals(rows, Text.tableRows(Text.tableHtml(rows)))
     }
+    @Test fun `merged cells keep columns lined up`() = assertEquals(
+        listOf(listOf("Rice", "5", "6"), listOf("", "7", "8"), listOf("Total", "", "26")),
+        Text.tableRows("<table><tr><td rowspan=\"2\">Rice</td><td>5</td><td>6</td></tr><tr><td>7</td><td>8</td></tr><tr><td colspan='2'>Total</td><td>26</td></tr></table>"))
+    @Test fun `printed lines are mended but verse is kept`() {
+        assertEquals("भारतवर्ष के रसायन शास्त्र का इतिहास", Text.flow("भारतवर्ष के रसा-\nयन शास्त्र का\nइतिहास"))
+        assertEquals("पहली पंक्ति,\nदूसरी पंक्ति।\nतीसरी", Text.flow("पहली पंक्ति,\nदूसरी पंक्ति।\nतीसरी"))
+    }
+    @Test fun `markdown from a page cannot pose as structure`() =
+        assertEquals("\\# Fake\n\\<script>\n!\\[x\\](u)\n1\\. a", Text.markdown("# Fake\n<script>\n![x](u)\n1. a"))
     @Test fun `less-than signs in prose survive`() = assertEquals("a < b and c > d", Text.plain("a < b and c > d"))
     @Test fun `file names are safe and keep scripts`() {
         assertEquals("नगर गज़ट 1931", Text.fileName("नगर/गज़ट: 1931"))
@@ -74,7 +88,8 @@ class StoreTest {
         val root = tempDir()
         assertFailsWith<IOException> { Store(root).create("A", Language.TAMIL, ContentType.PRINTED, TranslationStyle.FAITHFUL, listOf(NewPage(1, 1) { throw IOException() })) }
         assertEquals(0, root.listFiles()!!.size)
-        File(root, "stray/pages").mkdirs(); Store(root); assertEquals(0, root.listFiles()!!.size)
+        File(root, "stray/pages").mkdirs(); Store(root); assertEquals(1, root.listFiles()!!.size)
+        File(root, "stray").setLastModified(1); Store(root); assertEquals(0, root.listFiles()!!.size)
     }
     @Test fun `stale run cannot write text after reprocess`() {
         val s = Store(tempDir()); val i = s.sample()
@@ -93,10 +108,10 @@ class PipelineTest {
     private val store = Store(tempDir()); private val api = FakeApi()
     private val pipe = Pipeline(store, api, tempDir(), 1)
 
-    @Test fun `45 pages go in three batches and land on the right pages`() = runBlocking {
+    @Test fun `45 pages go in nine batches and land on the right pages`() = runBlocking {
         val i = store.sample(45)
         assertEquals(Pipeline.Outcome.DONE, pipe.process(i.id))
-        assertEquals(listOf(20, 20, 5), api.zips.map { it.size }); assertEquals("page_021.jpg", api.zips[1][0])
+        assertEquals(List(9) { 5 }, api.zips.map { it.size }); assertEquals("page_006.jpg", api.zips[1][0])
         assertEquals("दूसरा पृष्ठ 5", store.text(i.id, 45)!!.blocks[1].text)
         assertEquals(listOf("headline", "paragraph"), store.text(i.id, 1)!!.blocks.map { it.tag })
         assertEquals("EN(शीर्षक)", store.text(i.id, 1)!!.blocks[0].english)
@@ -104,7 +119,7 @@ class PipelineTest {
     }
     @Test fun `interrupted translation resumes without paying twice`() = runBlocking {
         val i = store.sample(3); var n = 0
-        api.onTranslate = { if (++n == 5) throw IOException("offline") else "EN" }
+        api.onTranslate = { if (++n == 3) throw IOException("offline") else "EN" }
         assertEquals(Pipeline.Outcome.TRY_LATER, pipe.process(i.id))
         api.onTranslate = { "EN" }; api.translated = 0
         assertEquals(Pipeline.Outcome.DONE, pipe.process(i.id))
@@ -134,6 +149,66 @@ class PipelineTest {
         pipe.process(i.id)
         assertEquals(listOf(listOf("EN(चावल)", "1,850.00")), Text.tableRows(store.text(i.id, 1)!!.blocks[0].english!!)); assertEquals(1, api.translated)
     }
+    private fun onePage(vararg b: ParsedBlock) { api.results = { ParseResults(listOf(ParsedDocument(listOf(ParsedPage(1, "completed", b.toList()))))) } }
+
+    @Test fun `lost submit reply resends identical bytes under the same key`() = runBlocking {
+        val i = store.sample(2); api.submitError = { throw IOException("reply lost") }
+        assertEquals(Pipeline.Outcome.TRY_LATER, pipe.process(i.id)); Thread.sleep(2100); api.submitError = null
+        assertEquals(Pipeline.Outcome.DONE, pipe.process(i.id))
+        assertEquals(1, api.keys.toSet().size); assertEquals(api.bytes[0], api.bytes[1])
+    }
+    @Test fun `conflict and expired jobs start a new job`() = runBlocking {
+        val i = store.sample(); api.submitError = { throw SarvamException(SarvamException.Kind.CONFLICT, "reused") }
+        assertEquals(Pipeline.Outcome.TRY_LATER, pipe.process(i.id)); api.submitError = null; api.gone += "job2"
+        assertEquals(Pipeline.Outcome.TRY_LATER, pipe.process(i.id)); assertEquals(Pipeline.Outcome.DONE, pipe.process(i.id))
+        assertEquals(3, api.keys.toSet().size)
+    }
+    @Test fun `half a page of translations is kept`() = runBlocking {
+        val i = store.sample(); onePage(*Array(40) { ParsedBlock("b$it", "वाक्य संख्या $it", "paragraph", it) })
+        var n = 0; api.onTranslate = { if (++n == 30) throw SarvamException(SarvamException.Kind.NO_CREDITS, "no") else "EN" }
+        assertEquals(Pipeline.Outcome.FAILED, pipe.process(i.id)); val bought = n - 1
+        api.onTranslate = { "EN" }; api.translated = 0; pipe.process(i.id)
+        assertTrue(api.translated <= 40 - bought + 3, "bought ${api.translated} after $bought")
+    }
+    @Test fun `big table takes few calls and keeps its numbers`() = runBlocking {
+        val i = store.sample(); api.onTranslate = { it.lines().joinToString("\n") { l -> "E:$l" } }
+        onePage(ParsedBlock("t", "मूल्य <table>" + (1..200).joinToString("") { "<tr><td>वस्तु $it</td><td>$it.50</td></tr>" } + "</table> हस्ताक्षर", "table"))
+        pipe.process(i.id); val en = store.text(i.id, 1)!!.blocks[0].english!!
+        assertTrue(api.translated <= 9, "${api.translated}"); assertContains(en, "E:मूल्य"); assertContains(en, "E:हस्ताक्षर")
+        assertEquals(listOf("E:वस्तु 77", "77.50"), Text.tableRows(en)[76])
+    }
+    @Test fun `table falls back when lines do not match`() = runBlocking {
+        val i = store.sample(); api.onTranslate = { if ('\n' in it) "merged" else "E:$it" }
+        onePage(ParsedBlock("t", "<table><tr><td>क</td><td>ख</td></tr></table>", "table")); pipe.process(i.id)
+        assertEquals(listOf(listOf("E:क", "E:ख")), Text.tableRows(store.text(i.id, 1)!!.blocks[0].english!!))
+    }
+    @Test fun `two runs at once do the work once`() = runBlocking {
+        val i = store.sample(3)
+        kotlinx.coroutines.coroutineScope { repeat(3) { launch(kotlinx.coroutines.Dispatchers.Default) { pipe.process(i.id) } } }
+        assertEquals(4, api.translated, "3 bodies and one repeated heading"); assertEquals(1, store.get(i.id)!!.history.count { it.what == "Read and ready" })
+        api.speakDelay = 20; val item = store.get(i.id)!!
+        kotlinx.coroutines.coroutineScope { repeat(3) { launch { pipe.speak(item, 1, 0, Track.ORIGINAL) } } }; assertEquals(1, api.spoken.size)
+    }
+    @Test fun `unmatched or empty results fail and are not called ready`() = runBlocking {
+        val i = store.sample(3); api.results = { ParseResults(List(2) { ParsedDocument(listOf(ParsedPage(1, "completed", emptyList()))) }) }
+        assertEquals(Pipeline.Outcome.FAILED, pipe.process(i.id))
+        api.results = { ParseResults(listOf(ParsedDocument(emptyList()))) }; assertEquals(Pipeline.Outcome.FAILED, pipe.process(i.id))
+        assertEquals(Status.FAILED, store.get(i.id)!!.status)
+    }
+    @Test fun `decorated first letter rejoins its word`() = runBlocking {
+        val i = store.sample(); onePage(ParsedBlock("a", "प्र", "image", 1, listOf(.5f, .5f, .6f, .6f)), ParsedBlock("b", "शान्त महासागर", "paragraph", 2, listOf(.6f, .5f, .8f, .6f)))
+        pipe.process(i.id); val b = store.text(i.id, 1)!!.blocks.single(); assertEquals("प्रशान्त महासागर", b.text); assertEquals(.5f, b.box[0])
+    }
+    @Test fun `catalogue draft quotes are checked by code`() = runBlocking {
+        val i = store.sample(); onePage(ParsedBlock("a", "सरस्वती, जनवरी, १९०५", "headline", 1))
+        api.answer = """{"title":{"value":"Saraswati","quote":"सरस्वती"},"creator":{"value":"Dwivedi","quote":"द्विवेदी"},"date":{"value":"January 1905","quote":"जनवरी, १९०५"},"kind":"Periodical","subjects":["Science"],"summary":"A monthly."}"""
+        pipe.process(i.id); val d = store.get(i.id)!!.draft!!
+        assertTrue(d.title.found && d.date.found); assertFalse(d.creator.found); assertEquals(1, d.date.page); assertFalse(store.get(i.id)!!.catalogued)
+    }
+    @Test fun `bad catalogue answer still leaves the item ready`() = runBlocking {
+        val i = store.sample(); api.answer = "sorry"; assertEquals(Pipeline.Outcome.DONE, pipe.process(i.id)); assertNull(store.get(i.id)!!.draft)
+    }
+
     @Test fun `audio is made once`() = runBlocking {
         val i = store.sample(); pipe.process(i.id); val item = store.get(i.id)!!
         repeat(2) { assertNotNull(pipe.speak(item, 1, 0, Track.ORIGINAL)) }

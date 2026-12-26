@@ -18,7 +18,7 @@ import okhttp3.RequestBody.Companion.asRequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
 
 class SarvamException(val kind: Kind, val detail: String) : IOException(detail) {
-    enum class Kind { BAD_KEY, NO_CREDITS, BUSY, REJECTED, SERVER }
+    enum class Kind { BAD_KEY, NO_CREDITS, DAILY_LIMIT, BUSY, REJECTED, GONE, CONFLICT, SERVER }
 }
 
 @Serializable
@@ -44,15 +44,25 @@ interface SarvamApi {
     suspend fun submitParse(zip: File, language: Language, contentType: ContentType, idempotencyKey: String): String
     suspend fun parseStatus(jobId: String): JobStatus
     suspend fun parseResults(jobId: String): ParseResults
+    /** [text] must be no longer than [translateLimit]. */
     suspend fun translate(text: String, from: Language, style: TranslationStyle): String
+    suspend fun ask(system: String, user: String, schema: JsonObject): String
     suspend fun speak(text: String, language: Language, pace: Float = 1f): ByteArray
 }
 
-/** Client for the four Sarvam endpoints Valabhi uses. [apiKey] is read for every call and never logged. */
+fun everyday(from: Language, style: TranslationStyle) = style == TranslationStyle.EVERYDAY && from.mayura
+fun translateLimit(from: Language, style: TranslationStyle) = if (everyday(from, style)) 1000 else 2000
+
+/**
+ * Client for the Sarvam endpoints Valabhi uses. The app points [baseUrl] at the Valabhi server and
+ * sends an install ID in [credentialHeader]; the Sarvam key stays on the server (adr-0001).
+ * The credential is read for every call and never logged.
+ */
 class SarvamClient(
     private val baseUrl: String = "https://api.sarvam.ai",
     private val translatePerMinute: Int = 55,
     private val backoffMs: Long = 1500,
+    private val credentialHeader: String = "api-subscription-key",
     private val apiKey: () -> String,
 ) : SarvamApi {
     private val json = Json { ignoreUnknownKeys = true; coerceInputValues = true }
@@ -64,7 +74,7 @@ class SarvamClient(
     private val limiter = RateLimiter(translatePerMinute, 60_000)
 
     override suspend fun submitParse(zip: File, language: Language, contentType: ContentType, idempotencyKey: String): String {
-        val form = MultipartBody.Builder().setType(MultipartBody.FORM)
+        val form = MultipartBody.Builder("valabhi-$idempotencyKey").setType(MultipartBody.FORM)
             .addFormDataPart("file", zip.name, zip.asRequestBody("application/zip".toMediaType()))
             .addFormDataPart("language", language.code)
             .addFormDataPart("content_type", contentType.api)
@@ -81,24 +91,37 @@ class SarvamClient(
         decode(call { url("$baseUrl/doc-ai/v1/job/$jobId/results") })
 
     override suspend fun translate(text: String, from: Language, style: TranslationStyle): String {
-        val everyday = style == TranslationStyle.EVERYDAY && from.mayura
-        val out = StringBuilder()
-        for (piece in Text.chunks(text, if (everyday) 1000 else 2000)) {
-            if (!Text.hasWords(piece)) { out.append(piece); continue }
-            limiter.take()
-            val request = buildJsonObject {
-                put("input", piece)
-                put("source_language_code", from.code)
-                put("target_language_code", Language.ENGLISH.code)
-                put("model", if (everyday) "mayura:v1" else "sarvam-translate:v1")
-                put("mode", if (everyday) "modern-colloquial" else "formal")
-            }
-            val body = call { url("$baseUrl/translate").post(request.toString().toRequestBody(jsonType)) }
-            if (out.isNotEmpty() && !out.last().isWhitespace()) out.append(if (piece.startsWith("\n")) "\n" else " ")
-            out.append(field(body, "translated_text").trim())
-            if (piece.endsWith("\n")) out.append("\n")
+        val mayura = everyday(from, style)
+        limiter.take()
+        val request = buildJsonObject {
+            put("input", text)
+            put("source_language_code", from.code)
+            put("target_language_code", Language.ENGLISH.code)
+            put("model", if (mayura) "mayura:v1" else "sarvam-translate:v1")
+            put("mode", if (mayura) "modern-colloquial" else "formal")
         }
-        return out.toString().trim()
+        return field(call { url("$baseUrl/translate").post(request.toString().toRequestBody(jsonType)) }, "translated_text").trim()
+    }
+
+    override suspend fun ask(system: String, user: String, schema: JsonObject): String {
+        val request = buildJsonObject {
+            put("model", "sarvam-105b")
+            put("temperature", 0.1)
+            put("max_tokens", 4000)
+            put("reasoning_effort", "low")
+            putJsonArray("messages") {
+                addJsonObject { put("role", "system"); put("content", system) }
+                addJsonObject { put("role", "user"); put("content", user) }
+            }
+            putJsonObject("response_format") {
+                put("type", "json_schema")
+                putJsonObject("json_schema") { put("name", "catalogue"); put("strict", true); put("schema", schema) }
+            }
+        }
+        val body = call { url("$baseUrl/v2/chat/completions").post(request.toString().toRequestBody(jsonType)) }
+        return runCatching {
+            json.parseToJsonElement(body).jsonObject["choices"]!!.jsonArray[0].jsonObject["message"]!!.jsonObject["content"]!!.jsonPrimitive.content
+        }.getOrElse { throw unexpected() }
     }
 
     override suspend fun speak(text: String, language: Language, pace: Float): ByteArray {
@@ -116,13 +139,13 @@ class SarvamClient(
             val audios = runCatching { json.parseToJsonElement(body).jsonObject["audios"]!!.jsonArray.map { it.jsonPrimitive.content } }
                 .getOrElse { throw unexpected() }
             if (audios.isEmpty()) throw unexpected()
-            Mp3.join(audios.map { Base64.getDecoder().decode(it) })
+            try { Mp3.join(audios.map { Base64.getDecoder().decode(it) }) } catch (_: IllegalArgumentException) { throw unexpected() }
         }
         return Mp3.join(parts)
     }
 
     private fun field(body: String, name: String): String =
-        runCatching { json.parseToJsonElement(body).jsonObject[name]!!.jsonPrimitive.content }.getOrElse { throw unexpected() }
+        runCatching { json.parseToJsonElement(body).jsonObject[name]!!.jsonPrimitive.contentOrNull!! }.getOrElse { throw unexpected() }
 
     private inline fun <reified T> decode(body: String): T =
         try { json.decodeFromString<T>(body) } catch (_: IllegalArgumentException) { throw unexpected() }
@@ -135,9 +158,11 @@ class SarvamClient(
         if (key.any { it.code !in 33..126 }) throw SarvamException(SarvamException.Kind.BAD_KEY, "The Sarvam API key contains characters a key cannot have.")
         var attempt = 0
         while (true) {
-            val request = Request.Builder().apply(build).header("api-subscription-key", key).build()
-            val (code, retryAfter, body) = http.newCall(request).await()
+            val request = Request.Builder().apply(build).header(credentialHeader, key).build()
+            val (code, retryAfter, daily, body) = http.newCall(request).await()
             if (code in 200..299) return body
+            val message = errorMessage(body)?.replace(key, "[key]")
+            if (daily) throw SarvamException(SarvamException.Kind.DAILY_LIMIT, message ?: "Today's free limit has been reached.")
             val retryable = code == 429 || code >= 500
             if (retryable && attempt < 4) {
                 val wait = retryAfter?.let { it * 1000 } ?: (backoffMs shl attempt)
@@ -145,13 +170,15 @@ class SarvamClient(
                 delay(wait.coerceAtMost(60_000))
                 continue
             }
-            val message = errorMessage(body)
             throw when {
                 code == 401 || code == 403 -> SarvamException(SarvamException.Kind.BAD_KEY, "Sarvam did not accept the API key.")
                 code == 402 -> SarvamException(SarvamException.Kind.NO_CREDITS, "Your Sarvam account is out of credits.")
                 code == 429 -> SarvamException(SarvamException.Kind.BUSY, "Sarvam is limiting requests. Valabhi will try again.")
                 code >= 500 -> SarvamException(SarvamException.Kind.SERVER, "Sarvam had a problem ($code).")
-                else -> SarvamException(SarvamException.Kind.REJECTED, message ?: "Sarvam refused the request ($code).")
+                code == 404 || code == 410 -> SarvamException(SarvamException.Kind.GONE, "Sarvam no longer has this job.")
+                code == 409 -> SarvamException(SarvamException.Kind.CONFLICT, message ?: "Sarvam reported a conflict.")
+                code == 400 || code == 422 -> SarvamException(SarvamException.Kind.REJECTED, message ?: "Sarvam refused the request ($code).")
+                else -> SarvamException(SarvamException.Kind.SERVER, message ?: "Sarvam refused the request ($code).")
             }
         }
     }
@@ -166,14 +193,14 @@ class SarvamClient(
         }
     }.getOrNull()?.take(300)
 
-    private data class Reply(val code: Int, val retryAfter: Long?, val body: String)
+    private data class Reply(val code: Int, val retryAfter: Long?, val dailyLimit: Boolean, val body: String)
 
     private suspend fun Call.await(): Reply = suspendCancellableCoroutine { cont ->
         cont.invokeOnCancellation { cancel() }
         enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) { if (cont.isActive) cont.resumeWithException(e) }
             override fun onResponse(call: Call, response: Response) {
-                val result = runCatching { response.use { Reply(it.code, it.header("Retry-After")?.toLongOrNull(), it.body.string()) } }
+                val result = runCatching { response.use { Reply(it.code, it.header("Retry-After")?.toLongOrNull(), it.header("X-Valabhi-Limit") == "daily", it.body.string()) } }
                 if (cont.isActive) result.fold({ cont.resume(it) }, { cont.resumeWithException(it) })
             }
         })

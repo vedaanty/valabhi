@@ -11,4 +11,10 @@ dependencies {
     testImplementation(kotlin("test"))
     testImplementation("com.squareup.okhttp3:mockwebserver3:5.5.1")
 }
-tasks.test { useJUnitPlatform(); providers.gradleProperty("bagOut").orNull?.let { systemProperty("bag.out", it) } }
+tasks.test {
+    useJUnitPlatform()
+    mapOf("bagOut" to "bag.out", "samplesIn" to "samples.in", "samplesOut" to "samples.out").forEach { (from, to) ->
+        providers.gradleProperty(from).orNull?.let { systemProperty(to, it); outputs.upToDateWhen { false } }
+    }
+    testLogging.showStandardStreams = providers.gradleProperty("samplesIn").isPresent
+}

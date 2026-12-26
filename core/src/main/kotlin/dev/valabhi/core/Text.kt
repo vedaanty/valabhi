@@ -2,13 +2,78 @@ package dev.valabhi.core
 
 object Text {
     private val rowRe = Regex("<tr[^>]*>(.*?)</tr>", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
-    private val cellRe = Regex("<t[dh](?:\\s[^>]*)?>(.*?)</t[dh]>", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
+    private val cellRe = Regex("<t[dh](\\s[^>]*)?>(.*?)</t[dh]>", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
+    private val tableRe = Regex("<table[^>]*>.*?</table>", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
     private val breakRe = Regex("<br\\s*/?>", RegexOption.IGNORE_CASE)
     private val tagRe = Regex("</?[a-zA-Z][^>]*>")
 
-    fun tableRows(html: String): List<List<String>> =
-        rowRe.findAll(html).map { r -> cellRe.findAll(r.groupValues[1]).map { strip(it.groupValues[1]) }.toList() }
-            .filter { it.isNotEmpty() }.toList()
+    sealed interface Segment
+    data class Prose(val text: String) : Segment
+    data class Table(val rows: List<List<String>>) : Segment
+
+    /** Splits block text into prose and tables, in order, losing neither. */
+    fun segments(s: String): List<Segment> {
+        val out = mutableListOf<Segment>()
+        var at = 0
+        for (m in tableRe.findAll(s)) {
+            s.substring(at, m.range.first).takeIf { it.isNotBlank() }?.let { out += Prose(prose(it)) }
+            val rows = tableRows(m.value)
+            if (rows.isNotEmpty()) out += Table(rows) else strip(m.value).takeIf { it.isNotBlank() }?.let { out += Prose(it) }
+            at = m.range.last + 1
+        }
+        s.substring(at).takeIf { it.isNotBlank() }?.let { out += Prose(prose(it)) }
+        return out
+    }
+
+    private fun prose(s: String) = s.replace(breakRe, "\n").trim()
+
+    /** Rows of equal meaning by column: a merged cell keeps its text once and leaves blanks for the rest. */
+    fun tableRows(html: String): List<List<String>> {
+        val covered = HashMap<Int, MutableSet<Int>>()
+        return rowRe.findAll(html).mapIndexed { r, row ->
+            val cells = mutableListOf<String>()
+            fun skip() { while (cells.size in covered[r].orEmpty()) cells += "" }
+            for (c in cellRe.findAll(row.groupValues[1])) {
+                skip()
+                val wide = span(c.groupValues[1], "colspan"); val tall = span(c.groupValues[1], "rowspan")
+                for (dr in 1 until tall) for (dc in 0 until wide) covered.getOrPut(r + dr) { mutableSetOf() } += cells.size + dc
+                cells += strip(c.groupValues[2])
+                repeat(wide - 1) { cells += "" }
+            }
+            skip()
+            cells.toList()
+        }.toList().filter { it.isNotEmpty() }
+    }
+
+    private fun span(attributes: String, name: String) =
+        Regex("$name\\s*=\\s*[\"']?(\\d+)", RegexOption.IGNORE_CASE).find(attributes)?.groupValues?.get(1)?.toIntOrNull()?.coerceIn(1, 50) ?: 1
+
+    /**
+     * Joins lines broken only by the width of the printed column, mending words split by a hyphen.
+     * Verse, where most lines end in punctuation, keeps its lines.
+     */
+    fun flow(s: String): String {
+        val lines = s.lines().map { it.trim() }.filter { it.isNotEmpty() }
+        if (lines.size < 2) return lines.joinToString("")
+        val body = lines.dropLast(1)
+        if (body.count { it.last() in "।॥,;.!?:\"”" } * 2 > body.size) return lines.joinToString("\n")
+        val out = StringBuilder(lines[0])
+        for (next in lines.drop(1)) {
+            val split = out.length > 1 && out.last() == '-' && (out[out.length - 2].isLetter() || isMark(out[out.length - 2])) && next[0].isLetter()
+            if (split) out.setLength(out.length - 1) else out.append(' ')
+            out.append(next)
+        }
+        return out.toString()
+    }
+
+    /** True if there is anything here that is not already in Latin letters. */
+    fun needsEnglish(s: String) = s.any { it.isLetter() && Character.UnicodeScript.of(it.code) != Character.UnicodeScript.LATIN }
+
+    /** Escapes characters that Markdown would act on, so OCR text cannot pose as structure. */
+    fun markdown(s: String): String = s.lines().joinToString("\n") { line ->
+        val safe = line.replace(Regex("([\\\\`*_\\[\\]<|])"), "\\\\$1")
+        if (Regex("^\\s*([#>+=~-]|\\d+[.)])").containsMatchIn(safe)) safe.replaceFirst(Regex("^(\\s*\\d*)"), "$1\\\\") else safe
+    }
 
     fun tableHtml(rows: List<List<String>>): String = buildString {
         append("<table>")
@@ -22,12 +87,18 @@ object Text {
 
     fun escape(s: String): String = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
 
-    /** Plain reading text: tables become one line per row. */
-    fun plain(text: String): String =
-        if (text.contains("<table", ignoreCase = true)) {
-            val rows = tableRows(text)
-            if (rows.isEmpty()) strip(text) else rows.joinToString("\n") { r -> r.filter { it.isNotBlank() }.joinToString(", ") }
-        } else text.replace(breakRe, "\n").trim()
+    /** Reading text: printed line breaks mended, tables as one line per row. */
+    fun plain(text: String): String = segments(text).joinToString("\n") { seg ->
+        when (seg) {
+            is Prose -> flow(seg.text)
+            is Table -> seg.rows.joinToString("\n") { r -> r.filter { it.isNotBlank() }.joinToString(", ") }
+        }
+    }
+
+    /** Text line by line as printed, for the layer behind the scan. */
+    fun printed(text: String): String = segments(text).joinToString("\n") { seg ->
+        when (seg) { is Prose -> seg.text; is Table -> seg.rows.joinToString("\n") { it.joinToString(" ") } }
+    }
 
     fun hasWords(s: String) = s.any { it.isLetter() }
 
