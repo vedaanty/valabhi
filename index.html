@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Valabhi: India's paper records, saved and readable</title>
+<meta name="description" content="An Android app that turns a phone into a low-cost archive for India's paper records. Photograph a page, search it, read it in English, hear it aloud.">
+<meta property="og:title" content="Valabhi: India's paper records, saved and readable">
+<meta property="og:description" content="Photograph a page. Search it, read it in English, hear it aloud.">
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#f6f0e4,#1b1713);--card:light-dark(#fffdf8,#26211b);--ink:light-dark(#2b2620,#ede4d6);--soft:light-dark(#5e564a,#cfc4b3);--line:light-dark(#d9cfbd,#4a4238);--seal:light-dark(#7a2e1d,#f0a78e);--on:light-dark(#fff,#4a170c)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1.08rem/1.65 system-ui,sans-serif}
+main,footer{max-width:68rem;margin:auto;padding:0 1.4rem}
+h1,h2,h3{font-family:"Noto Serif",Georgia,serif;line-height:1.18;text-wrap:balance}h1{font-size:clamp(2.3rem,6vw,4rem);margin:.2em 0 .35em}h2{font-size:clamp(1.6rem,3.6vw,2.3rem);margin:0 0 .5em}h3{margin:0 0 .3em;font-size:1.2rem}
+p{max-width:62ch;margin:0 0 1em}a{color:var(--seal)}
+.name{font-family:"Noto Serif",Georgia,serif;font-weight:600;font-size:1.3rem;padding:1.6rem 0 0}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;padding:2.4rem 0 4rem}
+.hero figure{margin:0}.hero img{width:100%;height:auto;border-radius:6px;box-shadow:0 18px 50px #0004;display:block}figcaption{color:var(--soft);font-size:.92rem;margin-top:.7rem}
+.lede{font-size:1.25rem;color:var(--soft)}
+.go{display:inline-block;background:var(--seal);color:var(--on);text-decoration:none;font-weight:600;padding:.85rem 1.6rem;border-radius:99px;margin:.4rem .8rem .4rem 0}.go.quiet{background:none;color:var(--seal);box-shadow:inset 0 0 0 2px var(--seal)}
+.go:focus-visible,a:focus-visible{outline:3px solid var(--seal);outline-offset:3px}
+section{padding:3.2rem 0;border-top:1px solid var(--line)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.6rem;margin-top:1.6rem}.shots figure{margin:0}.shots img{width:100%;height:auto;border-radius:20px;border:1px solid var(--line);display:block}
+.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1.2rem}.samples a{display:block;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.3rem;color:inherit;text-decoration:none}.samples a:hover{border-color:var(--seal)}.samples p{margin:0;color:var(--soft);font-size:1rem}
+.scroll{overflow-x:auto}table{border-collapse:collapse;min-width:26rem}td,th{text-align:left;padding:.6rem 1.4rem .6rem 0;border-bottom:1px solid var(--line)}
+footer{padding-top:2rem;padding-bottom:3rem;color:var(--soft);font-size:.96rem;border-top:1px solid var(--line)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;gap:2rem}.hero figure{max-width:22rem}}
+</style>
+</head>
+<body>
+<main>
+<div class="name">Valabhi <span lang="mr">वलभी</span></div>
+<div class="hero">
+<div>
+<h1>This page has survived since 1869. It will not survive for ever.</h1>
+<p class="lede">Valabhi turns an Android phone into a low-cost archive for India's paper records. Photograph a page, and it is kept, searchable, readable in English, and read aloud.</p>
+<p><a class="go" href="https://github.com/vedaanty/valabhi/releases/latest/download/valabhi.apk">Download for Android</a><a class="go quiet" href="#samples">Open a finished archive</a></p>
+</div>
+<figure><img src="img/tukaram.webp" width="900" height="1479" alt="Title page of an 1869 Marathi edition of Tukaram's poems, dotted with small holes"><figcaption>Title page of Tukaram's collected poems, Bombay, 1869. The small holes look like insect damage.</figcaption></figure>
+</div>
+
+<section>
+<h2>A scan alone is not enough</h2>
+<p>Small libraries, trusts and municipal offices hold registers, gazettes and periodicals that are being lost to damp, insects and age. Many have no scanning team and no budget for one.</p>
+<p>Even a scanned page stays shut to most people. It cannot be searched. It is no help to someone who does not read that language, or who cannot see the page.</p>
+</section>
+
+<section>
+<h2>What the app does</h2>
+<div class="shots">
+<figure><img src="img/home.webp" width="540" height="1140" alt="The collection: a search box, three saved records and a Scan a record button"><figcaption>Every record in one place, on the phone.</figcaption></figure>
+<figure><img src="img/listen.webp" width="540" height="1140" alt="A 1905 Hindi magazine page being read aloud, with the passage outlined on the scan and its English text below"><figcaption>Each passage is shown on the scan as it is read aloud.</figcaption></figure>
+<figure><img src="img/search.webp" width="540" height="1140" alt="A search for Vesuvius finding a page in the Hindi magazine"><figcaption>An English search finds a page printed in Hindi.</figcaption></figure>
+<figure><img src="img/catalogue.webp" width="540" height="1140" alt="A drafted catalogue entry, warning that the date reads 1605, an unlikely year"><figcaption>The catalogue draft shows its evidence. Here it warns that 1905 was read as 1605.</figcaption></figure>
+</div>
+</section>
+
+<section id="samples">
+<h2>Open a finished archive</h2>
+<p>These are exports from Valabhi, unchanged. Each is a folder of ordinary files with a checksum for every one, so it can be opened and checked long after the app is gone.</p>
+<div class="samples">
+<a href="samples/tukaram/"><h3>Poems of Tukaram</h3><p>Marathi book, Bombay, 1869. Four pages.</p></a>
+<a href="samples/saraswati/"><h3>Saraswati</h3><p>Hindi monthly, Allahabad, January 1905. Five pages.</p></a>
+<a href="samples/ananda-bodhini/"><h3>Ananda Bodhini</h3><p>Tamil monthly, Madras, July 1920. Four pages.</p></a>
+</div>
+</section>
+
+<section>
+<h2>What a page costs</h2>
+<p>Estimates from Sarvam's list prices before GST, for a page of about 2,000 characters.</p>
+<div class="scroll"><table>
+<tr><th>Read the page and make it searchable</th><td>₹0.50</td></tr>
+<tr><th>Translate it into English</th><td>about ₹4</td></tr>
+<tr><th>Read it aloud, only when someone asks</th><td>about ₹4 a language</td></tr>
+</table></div>
+</section>
+
+<section>
+<h2>How it earns trust</h2>
+<p><strong>The scan is never retouched.</strong> Text, English and audio are kept apart from it and marked as made by machine.</p>
+<p><strong>Quotes are checked by code.</strong> Sarvam 105B drafts the title, creator and date, and must copy the words it relied on. The app looks for those words on the page and says when they are missing.</p>
+<p><strong>A person approves.</strong> Nothing is marked as checked until someone has compared it with the scan.</p>
+</section>
+
+<section>
+<h2>Built with Sarvam</h2>
+<p>Document AI reads pages in 22 Indian languages and English. Sarvam Translate and Mayura write the English. Sarvam 105B drafts catalogue entries. Bulbul reads aloud in 10 Indian languages and English.</p>
+<p>The app sends pages to Sarvam, whose documents say it keeps them for up to 45 days. Do not scan anything you are not allowed to share.</p>
+<p>The name comes from Valabhi in Gujarat, where around the 5th or 6th century monks met to write down texts that had been passed on by memory.</p>
+<p><a href="https://github.com/vedaanty/valabhi">Source code on GitHub</a></p>
+</section>
+</main>
+<footer>Made for the Open Initiative track of the Sarvam Year-End Hackathon, December 2026. Sample pages come from the Internet Archive; each archive gives its source and rights.</footer>
+</body>
+</html>
