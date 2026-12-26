@@ -29,6 +29,7 @@ class LiveSamples {
                 val page = p.trim().toInt()
                 store.text(item.id, page)!!.blocks.indices.forEach { b -> Track.entries.forEach { pipe.speak(done, page, b, it) } }
             }
+            File(input, "${about.getProperty("slug")}.zip").outputStream().use { Exporter(store).bag(store.get(item.id)!!, it) }
             println("SAMPLE ${done.title}: ${done.pages.size} pages in ${(System.currentTimeMillis() - t) / 1000}s\nDRAFT ${done.draft}")
         }
     }

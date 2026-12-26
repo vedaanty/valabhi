@@ -9,12 +9,12 @@ Built for the Open Initiative track of the Sarvam Year-End Hackathon.
 
 ![Sketch of the main screen](docs/img/main-screen.png)
 
-| Step | Sarvam product | Status |
-|---|---|---|
-| Read pages, with layout, in 22 Indian languages and English | Document AI | Prototype |
-| Translate every page to English | Sarvam Translate / Mayura | Prototype |
-| Read aloud on request | Bulbul | Prototype |
-| Draft a catalogue entry for a person to approve | Sarvam 105B | Planned |
+| Step | Sarvam product |
+|---|---|
+| Read pages, with layout, in 22 Indian languages and English | Document AI |
+| Translate every page to English | Sarvam Translate / Mayura |
+| Draft a catalogue entry for a person to approve | Sarvam 105B |
+| Read aloud on request, in 10 Indian languages and English | Bulbul |
 
 ## Why "Valabhi"?
 Valabhi, also spelled Vallabhi, was a city and centre of learning in what is now Bhavnagar
@@ -30,12 +30,17 @@ project has no religious affiliation.
 Background: [Jain councils](https://en.wikipedia.org/wiki/Jain_councils),
 [Devardhigani Kshamashraman](https://en.wikipedia.org/wiki/Devardhigani_Kshamashraman).
 
-## Status: day 1
-The processing and export code in `core/` is an early prototype. It is tested against stand-ins,
-not yet against the live Sarvam service, and a review found problems listed in
-[PLAN.md](PLAN.md). There is no app to install yet.
+## Status: day 2
+The app works from scan to export against the live Sarvam service, on emulators. It has not yet been
+tried on a physical phone. The server is written but not yet deployed, so there is no public download yet.
 
-Run the tests with a JDK (17 or newer): `./gradlew :core:test`
+## Run it
+You need a JDK (17 or newer), the Android SDK, Node.js and a Sarvam API key.
+
+1. In `server/`, run `npm install`, put `SARVAM_API_KEY=your_key` in a file called `.dev.vars`, and run `npx wrangler dev`.
+2. In the project folder, run `./gradlew :app:installDebug` with an emulator open. It finds the server on your computer.
+
+Tests: `./gradlew :core:test`, and `npm test` in `server/`.
 
 ## Read more
 - [Checkpoint 1](docs/checkpoint-1.md): what, who and why
