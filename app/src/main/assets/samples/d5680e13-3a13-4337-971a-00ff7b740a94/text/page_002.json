@@ -1,0 +1,123 @@
+{
+    "number": 2,
+    "blocks": [
+        {
+            "id": "p2-b1",
+            "tag": "paragraph",
+            "text": "181. Sb. 93. 1 (6)",
+            "box": [
+                0.20750383,
+                0.0022346368,
+                0.6990812,
+                0.062569834
+            ],
+            "english": "181. Sb. 93. 1 (6)",
+            "translationFailed": false
+        },
+        {
+            "id": "p2-b2",
+            "tag": "image",
+            "text": "सरस्वती\nसचित्र मासिक पत्रिका ।",
+            "box": [
+                0.05206738,
+                0.1301676,
+                0.92036754,
+                0.34692737
+            ],
+            "english": "Saraswati Sachitra Masik Patrika.",
+            "translationFailed": false
+        },
+        {
+            "id": "p2-b3",
+            "tag": "paragraph",
+            "text": "भाग ६ ]",
+            "box": [
+                0.03292496,
+                0.41284916,
+                0.17840736,
+                0.44860336
+            ],
+            "english": "Part 6]",
+            "translationFailed": false
+        },
+        {
+            "id": "p2-b4",
+            "tag": "paragraph",
+            "text": "जनवरी, १६०५",
+            "box": [
+                0.38744256,
+                0.41061452,
+                0.60413474,
+                0.44636872
+            ],
+            "english": "January, 1605",
+            "translationFailed": false
+        },
+        {
+            "id": "p2-b5",
+            "tag": "paragraph",
+            "text": "विविध विषय ।",
+            "box": [
+                0.12787136,
+                0.48994413,
+                0.3583461,
+                0.526257
+            ],
+            "english": "Various Subjects.",
+            "translationFailed": false
+        },
+        {
+            "id": "p2-b6",
+            "tag": "paragraph",
+            "text": "[ संख्या १",
+            "box": [
+                0.8101072,
+                0.41005588,
+                0.9479326,
+                0.44748604
+            ],
+            "english": "[Issue 1",
+            "translationFailed": false
+        },
+        {
+            "id": "p2-b7",
+            "tag": "paragraph",
+            "text": "०कुर पी० सी० राय कलकत्ते के\nडा प्रेसोडेन्सी कालेज में रसा-\nयन शास्त्र के अध्यापक हैं।\nअध्यापक वसु की तरह उन्होंने\nभी बड़ा नाम पाया है। उन्होंने \"भारतवर्ष के रसा-\nयन शास्त्र का इतिहास\" लिखा है। इस पुस्तक को\nदेखकर गवर्नमेण्ट और रसायन विद्या के पारगामी\nपण्डितों की दृष्टि में अध्यापक राय विशेष प्रतिष्ठा\nकी वस्तु हो गये हैं। गवर्नमेण्ट ने उनको, अब, अपने\nखर्च से योरप भेजा है। वहां पर वे इङ्गलैण्ड को सर्व-\nप्रधान रासायनिक शाला में नाना प्रकार की परीक्षायें\nऔर आश्लेषण विश्लेषण करेंगे। प्रसिद्ध प्रसिद्ध\nरासायनिक पण्डितों से वे वार्तालाप भी करेंगे; और,\nजिन नई नई बातों का उन्होंने पता लगाया है, उन पर\nनिबन्ध भी वे वहां पढ़ेंगे। इङ्गलैण्ड में अपना कर्त्तव्य\nपूरा करके अध्यापक राय जर्मनी और आल्ट्रिया के\nभी रसायनागार देखेंगे । तब वे इस देश को, लौट\nआवेंगे । और लौटकर वे प्रेसीडेंसी कालेज की",
+            "box": [
+                0.0022970904,
+                0.53407824,
+                0.49081165,
+                0.9988827
+            ],
+            "english": "Mr. P.C. Roy is a professor of chemistry at the Presidency College in Calcutta. Like Professor Basu, he has earned a great reputation. He has written \"The History of Chemistry in India.\" This book has made Professor Roy a subject of special prestige in the eyes of the government and advanced scholars of chemistry. The government has now sent him to Europe at its expense. There, he will conduct various experiments and analyses at the foremost chemical laboratories in England. He will also engage in discussions with renowned chemical scholars and read papers on the new discoveries he has made. After completing his duties in England, Professor Roy will also visit the chemical laboratories in Germany and Austria. Then he will return to this country and, upon his return, will continue to work at the Presidency College.",
+            "translationFailed": false
+        },
+        {
+            "id": "p2-b8",
+            "tag": "paragraph",
+            "text": "रसायनशाला की उन्नति करेंगे और यहां के स्कूलों\nऔर कालेजों के लिए रसायन-विद्या पर एक छोटी\nसी पुस्तक लिखेंगे। अध्यापक राय की इस विद्वत्ता\nऔर उनके इस सत्कार और सम्मान पर केवल\nवङ्गवासीही नहीं, किन्तु, समग्र भारतवासियों को\nप्रसन्न होना चाहिए ।",
+            "box": [
+                0.5030628,
+                0.4837989,
+                0.9846861,
+                0.6413408
+            ],
+            "english": "He will advance the chemistry laboratory and write a small book on chemistry for the schools and colleges here. Not only the people of Bengal, but all the people of India should be pleased with this scholarship of the teacher Rai and his hospitality and respect.",
+            "translationFailed": false
+        },
+        {
+            "id": "p2-b9",
+            "tag": "paragraph",
+            "text": "पानीपत के मौलवी सैयद अल्ताफ़ हुसेन\n( हाली ) की रुबाइयों का अँगरेज़ी भाषा ने बड़ा\nआदर किया है। जी० ई० वार्ड, एम० ए०, बी०\nसी० एस०, ने उनको रोमन में प्रकाशित किया है\nऔर साथ ही उनका अँगरेज़ी अनुवाद भी दिया\nहै। हाली साहब को यह कविता उर्दू में है और\nबहुत अच्छी है। अँगरेज़, और उर्दू न जाननेवाले\nहिन्दुस्तानी भी, अब इस कविता का आनन्द प्राप्त कर\nसकेंगे । हाली साहब के पिता, जब हाली साहब\nलड़के थे, तभी मर गये थे। देहली में उनके भाई\nने उन्हें शिक्षा दी। बड़े होने पर लाहौर में उनको\nएक नौकरी मिलो । इससे वे वहां चले गये । वहां\nबहुत दिनों तक वे रहे। जिस समय उनकी उम्र कोई",
+            "box": [
+                0.5053599,
+                0.6592179,
+                0.9915773,
+                0.9988827
+            ],
+            "english": "The English language has greatly respected the Rubaiyat of Maulvi Syed Altaf Hussain (Hali) of Panipat. G.E. Ward, M.A., B.C.S., has published them in Roman script and also provided their English translation. This poem is in Urdu and is very beautiful. Now, English-speaking people, as well as Indians who do not know Urdu, will be able to enjoy this poem. Hali Sahib's father passed away when Hali Sahib was a boy. His brother educated him in Delhi. When he grew up, he got a job in Lahore, which led him to move there. He stayed there for a long time. At a time when his age was...",
+            "translationFailed": false
+        }
+    ],
+    "failed": false
+}

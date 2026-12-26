@@ -1,0 +1,106 @@
+{
+    "id": "af0cab87-cdd2-4a76-b4b8-c3286d1dffe5",
+    "title": "Poems of Tukaram",
+    "language": "mr-IN",
+    "contentType": "PRINTED",
+    "style": "FAITHFUL",
+    "createdAt": "2026-12-26T14:43:26Z",
+    "creator": "",
+    "date": "",
+    "rights": "Published 1869. The Library of Congress is unaware of any copyright restrictions.",
+    "notes": "",
+    "pages": [
+        {
+            "number": 1,
+            "image": "pages/page_001.jpg",
+            "sha256": "51f784336ef245e3cf53eb0c020bfca23067ce2e3f19a7c9091ba0cae009f663",
+            "width": 1643,
+            "height": 2700,
+            "bytes": 411467
+        },
+        {
+            "number": 2,
+            "image": "pages/page_002.jpg",
+            "sha256": "6012adc5943f6c6ed28d6893ec948cef35ed37d1366a03b480d2079d53a27154",
+            "width": 1665,
+            "height": 2700,
+            "bytes": 368803
+        },
+        {
+            "number": 3,
+            "image": "pages/page_003.jpg",
+            "sha256": "57b9be7ed9d0f9d98db7f958cd5b8546500af9e5e72423af3ab5a77682814500",
+            "width": 1685,
+            "height": 2700,
+            "bytes": 566621
+        },
+        {
+            "number": 4,
+            "image": "pages/page_004.jpg",
+            "sha256": "996179f2b85000416eb401540684756e5b91bddc05d28e5b9c7f22aedd3c8f68",
+            "width": 1685,
+            "height": 2700,
+            "bytes": 646927
+        }
+    ],
+    "status": "READY",
+    "error": null,
+    "run": 1,
+    "batches": [
+        {
+            "first": 1,
+            "count": 4,
+            "jobId": "01a2b2ce-7f9d-71ee-909b-d84e1b1bc3f6",
+            "done": true,
+            "attempt": 1
+        }
+    ],
+    "translatedPages": 4,
+    "history": [
+        {
+            "at": "2026-12-26T14:43:26Z",
+            "what": "Scanned 4 pages"
+        },
+        {
+            "at": "2026-12-26T14:43:45Z",
+            "what": "Catalogue entry drafted by Sarvam 105B"
+        },
+        {
+            "at": "2026-12-26T14:43:45Z",
+            "what": "Read and ready"
+        }
+    ],
+    "draft": {
+        "title": {
+            "value": "Tukaram Babachya Abhanganchi Gatha.",
+            "quote": "तुकारामबाबाच्या अभंगांची गाथा.",
+            "page": 1,
+            "found": true
+        },
+        "creator": {
+            "value": "Vishnu Parashuram Shastri Pandit",
+            "quote": "विष्णु परशुराम शास्त्री पंडित",
+            "page": 1,
+            "found": true
+        },
+        "date": {
+            "value": "1869",
+            "quote": "1869",
+            "page": 1,
+            "found": true
+        },
+        "kind": "Book",
+        "subjects": [
+            "Tukaram",
+            "Abhangas",
+            "Devotional poetry",
+            "Biography",
+            "Marathi literature"
+        ],
+        "summary": "This record is a printed edition of the devotional verses (abhangas) of Tukaram Baba, including his biography and commentary, compiled and edited by Vishnu Parashuram Shastri Pandit with assistance from Shankar Pandurang Pandit. It contains 1,247 abhangas and was published in Mumbai in 1869."
+    },
+    "catalogued": false,
+    "kind": "",
+    "subjects": [],
+    "source": "https://archive.org/details/tukaramabavacyaa01tuka (Library of Congress copy)"
+}

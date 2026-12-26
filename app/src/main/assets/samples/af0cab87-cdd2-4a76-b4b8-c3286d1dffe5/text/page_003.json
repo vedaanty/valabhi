@@ -1,0 +1,97 @@
+{
+    "number": 3,
+    "blocks": [
+        {
+            "id": "p3-b1",
+            "tag": "headline",
+            "text": "श्रीतुकारामबाबाचें चरित्र.",
+            "box": [
+                0.21127596,
+                0.13074075,
+                0.7614243,
+                0.17703703
+            ],
+            "english": "The life of Shri Tukaram Baba.",
+            "translationFailed": false
+        },
+        {
+            "id": "p3-b2",
+            "tag": "paragraph",
+            "text": "आलीकडच्या संतमालिकेंत तुकारामाप्रमाणें निःसीम भगवद्भक्त व अत्यंत विख्यात असा\nपुरुष फारच विरळा झालां. पुण्यापासून सुमारें आठ कोसांवर देहू या नांवाचें एक मध्यम-\nप्रतीचें विस्तीर्ण असें गांव आहे, तेथें त्याचे पूर्वज रहात आले होते. ते जातीचे शूद्र ह्मणजे\nकुणबी असून धान्य, किराणा वगैरे जिन्नस इकडून तिकडे नेणें, खेपा करणें वगैरे हा\nवाणीपणाचा धंदा करीत असत. त्यांच्या कुलांत मुख्य आराध्य दैवत पंढरपुरचा विठोबा\nहेंच होय. तुकारामाच्या पूर्वीच्या सात पुरुषांपावेतों त्याच्या पूर्वजांची हकीकत महीपतीच्या\nभक्तलीलामृत वगैरे ग्रंथांत आढळते, तिजवरून ते बहुतेक सर्व भगवद्भक्तच होते असें\nदिसतें. शालिवाहन शके १५३० या सालीं देहूमुक्कामीं तुकारामाचें जन्म झालें आणि\nशालिवाहन शके १५७१ विरोधिनामसंवत्सरीं फाल्गुन वद्य २ सोमवारीं सकाळीं प्रथम-\nप्रहरीं ह्मणजे त्याच्या वयाच्या ४२ व्या वर्षी तो गुप्त झाला.",
+            "box": [
+                0.00652819,
+                0.2685185,
+                0.9525223,
+                0.5566667
+            ],
+            "english": "In the lineage of saints that has come before, it is rare to find a man as devoted to God as Tukaram, and extremely renowned. About eight kosas from Pune is a medium-sized, vast village called Dehu, where his ancestors resided. He belonged to the Shudra caste, meaning he was a Kunbi, and was involved in the business of transporting grains, groceries, and other goods from one place to another, and running a cart. The main deity of their clan was Lord Vitoba of Pandharpur. The story of his ancestors, along with the seven men before Tukaram, is found in the Mahipati's Bhaktilaamrit and other texts, which suggests that they were mostly devotees of God. Tukaram was born in Dehu in the year 1530 of the Shalivahana era, and he passed away in secret on the first watch of the morning on Monday, Falgun Vadya 2, in the year 1571 of the Shalivahana era, at the age of 42.",
+            "translationFailed": false
+        },
+        {
+            "id": "p3-b3",
+            "tag": "paragraph",
+            "text": "तुकारामवावाचें खालील चरित्र त्यानें आपल्या गाथ्यांत ठिकठिकाणीं आपणाविषयीं जे\nअभंग लिहिले आहेत, त्यांवरून रचलें आहे व या अभंगांतील हकीकतीची जुळणी करण्यास",
+            "box": [
+                0.016023738,
+                0.5596296,
+                0.9412463,
+                0.6211111
+            ],
+            "english": "The following biography of Tukaram is based on the abhangas he wrote about himself at various places in his gathas, and to reconcile the factual account in these abhangas.",
+            "translationFailed": false
+        },
+        {
+            "id": "p3-b4",
+            "tag": "paragraph",
+            "text": "१ तुकाराम गुप्त झाल्याचें साल खेरीजकरून महीपतीनें शक, वर्ष वगैरे काल कोठेंच दाखविला नाहीं. १५३० हें साल, २१ व्या वर्षी तुकारामाच्या आयुष्याचें पूर्वार्ध संपलें अशा अर्थाची ओवी लिहिली आहे तिजवरून, तुकारामाचें वय गुप्त होण्याच्या काळीं ४२ वर्षांचें होतें, असें सर्व संत मंडळांत व तुकारामाच्या वंशजांत सर्वत्र प्रसिद्ध आहे त्यावरून आणि गुप्त झाल्याच्या सालांवरून काढलें आहे.",
+            "box": [
+                0.01305638,
+                0.63074076,
+                0.9442136,
+                0.77555555
+            ],
+            "english": "Apart from the year 1 Tukaram became a Gupta, Mahipati has not mentioned any other era like Shaka or Varsha. From the verse written that the first half of Tukaram's life ended in the year 1530, at the age of 21, it is well-known throughout the Sant Mandal and among Tukaram's descendants that Tukaram was 42 years old at the time of becoming a Gupta, and the years of Gupta are derived from these verses.",
+            "translationFailed": false
+        },
+        {
+            "id": "p3-b5",
+            "tag": "paragraph",
+            "text": "२ देहू, तळेगांव व पंढरपूर येथील प्रतींवरून ( अभंग १६०९ पहा ) \"गुप्त\" असें\nलिहिलें आहे. 'परंतु' जी प्रत तुकारामानें स्वतःच लिहिली असें, ह्मणतात वं जी डोहांत\nबुडविल्यापासून तेरादिवसांनीं वर तरून आल्याची प्रसिद्धि आहे व जिची देहूचे संस्थानी\nअद्यापि पूजा' करीत असतात त्या प्रतींत \"तुकोवांनीं तीर्थास प्रयाण केलें\" असें लिहिलें आहे\nत्याविषयीं या चरित्राच्या अखेरचा लेख पाहा.",
+            "box": [
+                0.017210683,
+                0.7785185,
+                0.9448071,
+                0.92
+            ],
+            "english": "In copies found at Dehu, Talegaon, and Pandharpur (see Abhang 1609), \"Gupta\" is written. However, it is said that the copy was written by Tukaram himself, and it is famous that he emerged from the doha (a type of devotional poem) after thirteen days of immersion, and the Dehu's organization still 'worships' it. Regarding the copy that says \"Tukova traveled to the pilgrimage site,\" see the last article at the end of this biography.",
+            "translationFailed": false
+        },
+        {
+            "id": "p3-b6",
+            "tag": "page-number",
+            "text": "৬",
+            "box": [
+                0.030267062,
+                0.9162963,
+                0.045697328,
+                0.9259259
+            ],
+            "english": "6",
+            "translationFailed": false
+        },
+        {
+            "id": "p3-b7",
+            "tag": "page-number",
+            "text": "9",
+            "box": [
+                0.55014837,
+                0.9925926,
+                0.56379825,
+                0.99925923
+            ],
+            "english": "9",
+            "translationFailed": false
+        }
+    ],
+    "failed": false
+}

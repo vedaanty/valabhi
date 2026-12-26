@@ -91,7 +91,10 @@ data class Item(
 
 /** A suggested value and the words on the page it rests on. [found] is checked by code, not by the model. */
 @Serializable
-data class Suggestion(val value: String = "", val quote: String = "", val page: Int = 0, val found: Boolean = false)
+data class Suggestion(val value: String = "", val quote: String = "", val page: Int = 0, val found: Boolean = false) {
+    /** The value has a number its quote does not: the model has corrected or changed what the page says. */
+    val differs get() = found && Regex("\\d+").findAll(value).any { it.value.trimStart('0') !in Text.latinDigits(quote) }
+}
 
 @Serializable
 data class CatalogueDraft(

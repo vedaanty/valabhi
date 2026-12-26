@@ -77,6 +77,9 @@ class TextTest {
         assertEquals("Here is the house.", Text.withoutChatter("Here is the house."))
     }
     @Test fun `misread years are flagged`() { assertTrue(Text.oddYear("१६०५")); assertFalse(Text.oddYear("16 July 1920")); assertFalse(Text.oddYear("शके १७९०")) }
+    @Test fun `a silently corrected date is caught`() {
+        assertTrue(Suggestion("January 1905", "जनवरी, १६०५", 2, true).differs); assertFalse(Suggestion("January 1905", "जनवरी, १९०५", 2, true).differs)
+    }
     @Test fun `less-than signs in prose survive`() = assertEquals("a < b and c > d", Text.plain("a < b and c > d"))
     @Test fun `file names are safe and keep scripts`() {
         assertEquals("नगर गज़ट 1931", Text.fileName("नगर/गज़ट: 1931"))

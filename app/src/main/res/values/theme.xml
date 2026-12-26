@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Valabhi" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/paper</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+    <color name="paper">#F6F0E4</color>
+</resources>
