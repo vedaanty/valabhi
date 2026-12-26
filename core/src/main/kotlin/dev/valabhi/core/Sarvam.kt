@@ -46,7 +46,7 @@ interface SarvamApi {
     suspend fun parseResults(jobId: String): ParseResults
     /** [text] must be no longer than [translateLimit]. */
     suspend fun translate(text: String, from: Language, style: TranslationStyle): String
-    suspend fun ask(system: String, user: String, schema: JsonObject): String
+    suspend fun ask(system: String, user: String, schema: JsonObject, temperature: Double = 0.1): String
     suspend fun speak(text: String, language: Language, pace: Float = 1f): ByteArray
 }
 
@@ -103,10 +103,10 @@ class SarvamClient(
         return field(call { url("$baseUrl/translate").post(request.toString().toRequestBody(jsonType)) }, "translated_text").trim()
     }
 
-    override suspend fun ask(system: String, user: String, schema: JsonObject): String {
+    override suspend fun ask(system: String, user: String, schema: JsonObject, temperature: Double): String {
         val request = buildJsonObject {
             put("model", "sarvam-105b")
-            put("temperature", 0.1)
+            put("temperature", temperature)
             put("max_tokens", 4000)
             put("reasoning_effort", "low")
             putJsonArray("messages") {

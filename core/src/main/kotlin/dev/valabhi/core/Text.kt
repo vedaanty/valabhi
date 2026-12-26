@@ -69,6 +69,23 @@ object Text {
     /** True if there is anything here that is not already in Latin letters. */
     fun needsEnglish(s: String) = s.any { it.isLetter() && Character.UnicodeScript.of(it.code) != Character.UnicodeScript.LATIN }
 
+    /** Indian and Arabic digits as 0-9, for the English side. */
+    fun latinDigits(s: String) = s.map { c -> if (c.code > 127 && c.isDigit()) '0' + Character.digit(c, 10) else c }.joinToString("")
+
+    private val chatterRe = Regex("(?i)^\\W*here('s| is) (the|a|an)?\\s*(english )?translation|\\btranslation of the (input|given|provided)\\b|\\binput text\\b")
+
+    /** Drops a model's "Here is the translation:" line. Null if the reply is only talk about the text. */
+    fun withoutChatter(s: String): String? {
+        if (!chatterRe.containsMatchIn(s)) return s
+        val rest = s.lines().drop(1).joinToString("\n").trim()
+        return rest.takeIf { it.isNotEmpty() && !chatterRe.containsMatchIn(it) }
+    }
+
+    private val yearRe = Regex("(?<!\\d)(\\d{4})(?!\\d)")
+
+    /** A year no paper record is likely to carry; usually a misread digit. Old calendars (Saka, Samvat) run up to 2100. */
+    fun oddYear(s: String): Boolean = yearRe.findAll(latinDigits(s)).any { it.value.toInt() !in 1700..2100 }
+
     /** Escapes characters that Markdown would act on, so OCR text cannot pose as structure. */
     fun markdown(s: String): String = s.lines().joinToString("\n") { line ->
         val safe = line.replace(Regex("([\\\\`*_\\[\\]<|])"), "\\\\$1")

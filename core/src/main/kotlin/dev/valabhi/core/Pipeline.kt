@@ -166,14 +166,22 @@ class Pipeline(
         for (page in item.pages) {
             val text = store.text(id, page.number) ?: continue
             if (text.blocks.any { it.english == null && !it.translationFailed }) {
+                // A lone word translates badly. A page's short lines go together, so each gives the others context.
+                val short = text.blocks.filter { it.english == null && !it.translationFailed }.mapNotNull { shortLine(it) }.filter(Text::needsEnglish).distinct()
+                val together = try { cells(short, item, memory) } catch (e: SarvamException) {
+                    if (e.kind == SarvamException.Kind.REJECTED) emptyMap() else throw e
+                }
                 val done = coroutineScope {
-                    text.blocks.map { b -> async { if (b.english != null || b.translationFailed) b else gate.withPermit { english(b, item, memory) } } }.awaitAll()
+                    text.blocks.map { b -> async { if (b.english != null || b.translationFailed) b else together[shortLine(b)]?.let { b.copy(english = it) } ?: gate.withPermit { english(b, item, memory) } } }.awaitAll()
                 }
                 if (!store.saveText(id, run, text.copy(blocks = done))) throw Superseded()
             }
             change(id, run) { it.copy(translatedPages = page.number) }
         }
     }
+
+    private fun shortLine(b: Block): String? =
+        (Text.segments(b.text).singleOrNull() as? Text.Prose)?.let { Text.flow(it.text) }?.takeIf { it.length < 60 && '\n' !in it }
 
     private suspend fun english(b: Block, item: Item, memory: Store.Memory): Block = try {
         val parts = Text.segments(b.text).map { seg ->
@@ -182,7 +190,7 @@ class Pipeline(
                 is Text.Table -> {
                     val cells = seg.rows.flatten().filter(Text::needsEnglish).distinct()
                     val known = cells(cells, item, memory)
-                    Text.tableHtml(seg.rows.map { row -> row.map { known[it] ?: it } })
+                    Text.tableHtml(seg.rows.map { row -> row.map { known[it] ?: Text.latinDigits(it) } })
                 }
             }
         }
@@ -194,12 +202,16 @@ class Pipeline(
 
     private suspend fun passage(text: String, item: Item, memory: Store.Memory): String =
         Text.chunks(text, translateLimit(item.lang, item.style)).map { piece ->
-            if (Text.needsEnglish(piece)) buy(piece, item, memory) else piece.trim()
+            if (Text.needsEnglish(piece)) buy(piece, item, memory) else Text.latinDigits(piece.trim())
         }.joinToString(" ").trim()
 
     private suspend fun buy(piece: String, item: Item, memory: Store.Memory): String {
         val key = "${item.language}|${item.style}|$piece"
-        return memory[key] ?: api.translate(piece, item.lang, item.style).also { memory.put(key, it) }
+        memory[key]?.let { return it }
+        val reply = Text.withoutChatter(api.translate(piece, item.lang, item.style))
+            ?: throw SarvamException(SarvamException.Kind.REJECTED, "The translator talked about the text instead of translating it.")
+        memory.put(key, reply)
+        return reply
     }
 
     /** Sends many short cells in one request, one per line, and checks that as many lines came back. */
@@ -212,7 +224,10 @@ class Pipeline(
         }
         val out = HashMap<String, String>()
         for (g in groups) {
-            val lines = if (g.size > 1 && g.none { '\n' in it }) buy(g.joinToString("\n"), item, memory).lines().map { it.trim() } else emptyList()
+            val reply = if (g.size > 1 && g.none { '\n' in it }) try { buy(g.joinToString("\n"), item, memory) } catch (e: SarvamException) {
+                if (e.kind == SarvamException.Kind.REJECTED) "" else throw e
+            } else ""
+            val lines = reply.lines().map { it.trim() }
             if (lines.size == g.size && lines.none { it.isEmpty() }) g.zip(lines).toMap(out)
             else g.forEach { out[it] = passage(it, item, memory) }
         }

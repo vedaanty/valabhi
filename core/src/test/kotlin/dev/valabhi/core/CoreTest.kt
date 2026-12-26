@@ -23,14 +23,17 @@ fun tempDir(): File = Files.createTempDirectory("valabhi").toFile().also { it.de
 fun Store.sample(pages: Int = 1, language: Language = Language.HINDI, title: String = "नगर गज़ट 1931") =
     create(title, language, ContentType.PRINTED, TranslationStyle.FAITHFUL, List(pages) { NewPage(600, 800) { ByteArrayInputStream(jpeg()) } })
 
+/** Makes a block too long to travel with the short lines. */
+const val LONG = " और यह वाक्य इतना लम्बा है कि इसे अलग से भेजा जाता है, दूसरी छोटी पंक्तियों के साथ नहीं"
+
 class FakeApi : SarvamApi {
     val keys = mutableListOf<String>(); val zips = mutableListOf<List<String>>(); val bytes = mutableListOf<List<Byte>>()
     var translated = 0; var spoken = mutableListOf<String>()
     var jobStatus = "completed"
-    var onTranslate: (String) -> String = { "EN($it)" }
+    var onTranslate: (String) -> String = { it.lines().joinToString("\n") { l -> "EN($l)" } }
     var results: (Int) -> ParseResults = { n ->
         ParseResults(listOf(ParsedDocument((1..n).map { p -> ParsedPage(p, "completed", listOf(
-            ParsedBlock("b2", "दूसरा पृष्ठ $p", "paragraph", 2, listOf(.1f, .3f, .9f, .5f)),
+            ParsedBlock("b2", "दूसरा पृष्ठ $p" + LONG, "paragraph", 2, listOf(.1f, .3f, .9f, .5f)),
             ParsedBlock("b1", "शीर्षक", "headline", 1, listOf(.1f, .1f, .9f, .2f)))) })))
     }
     override suspend fun submitParse(zip: File, language: Language, contentType: ContentType, idempotencyKey: String): String {
@@ -44,7 +47,7 @@ class FakeApi : SarvamApi {
     override suspend fun parseResults(jobId: String) = results(zips[jobId.removePrefix("job").toInt() - 1].size)
     override suspend fun translate(text: String, from: Language, style: TranslationStyle): String { translated++; return onTranslate(text) }
     var asked = 0; var answer = "{}"; var speakDelay = 0L; var submitError: (() -> Unit)? = null
-    override suspend fun ask(system: String, user: String, schema: kotlinx.serialization.json.JsonObject): String { asked++; return answer }
+    override suspend fun ask(system: String, user: String, schema: kotlinx.serialization.json.JsonObject, temperature: Double): String { asked++; return answer }
     override suspend fun speak(text: String, language: Language, pace: Float): ByteArray { kotlinx.coroutines.delay(speakDelay); spoken += "${language.code}:$text"; return byteArrayOf(1, 2, 3) }
 }
 
@@ -68,6 +71,12 @@ class TextTest {
     }
     @Test fun `markdown from a page cannot pose as structure`() =
         assertEquals("\\# Fake\n\\<script>\n!\\[x\\](u)\n1\\. a", Text.markdown("# Fake\n<script>\n![x](u)\n1. a"))
+    @Test fun `model chatter is dropped or refused`() {
+        assertEquals("Part 1.", Text.withoutChatter("Here is the translation of the given Marathi text to English:\n\nPart 1."))
+        assertNull(Text.withoutChatter("The translation of the input text \"सम्पादक\" from English to Nepali is \"editor\"."))
+        assertEquals("Here is the house.", Text.withoutChatter("Here is the house."))
+    }
+    @Test fun `misread years are flagged`() { assertTrue(Text.oddYear("१६०५")); assertFalse(Text.oddYear("16 July 1920")); assertFalse(Text.oddYear("शके १७९०")) }
     @Test fun `less-than signs in prose survive`() = assertEquals("a < b and c > d", Text.plain("a < b and c > d"))
     @Test fun `file names are safe and keep scripts`() {
         assertEquals("नगर गज़ट 1931", Text.fileName("नगर/गज़ट: 1931"))
@@ -112,7 +121,7 @@ class PipelineTest {
         val i = store.sample(45)
         assertEquals(Pipeline.Outcome.DONE, pipe.process(i.id))
         assertEquals(List(9) { 5 }, api.zips.map { it.size }); assertEquals("page_006.jpg", api.zips[1][0])
-        assertEquals("दूसरा पृष्ठ 5", store.text(i.id, 45)!!.blocks[1].text)
+        assertEquals("दूसरा पृष्ठ 5$LONG", store.text(i.id, 45)!!.blocks[1].text)
         assertEquals(listOf("headline", "paragraph"), store.text(i.id, 1)!!.blocks.map { it.tag })
         assertEquals("EN(शीर्षक)", store.text(i.id, 1)!!.blocks[0].english)
         assertEquals(Status.READY, store.get(i.id)!!.status); assertEquals(45, store.get(i.id)!!.pagesRead)
@@ -164,7 +173,7 @@ class PipelineTest {
         assertEquals(3, api.keys.toSet().size)
     }
     @Test fun `half a page of translations is kept`() = runBlocking {
-        val i = store.sample(); onePage(*Array(40) { ParsedBlock("b$it", "वाक्य संख्या $it", "paragraph", it) })
+        val i = store.sample(); onePage(*Array(40) { ParsedBlock("b$it", "वाक्य संख्या $it$LONG", "paragraph", it) })
         var n = 0; api.onTranslate = { if (++n == 30) throw SarvamException(SarvamException.Kind.NO_CREDITS, "no") else "EN" }
         assertEquals(Pipeline.Outcome.FAILED, pipe.process(i.id)); val bought = n - 1
         api.onTranslate = { "EN" }; api.translated = 0; pipe.process(i.id)
