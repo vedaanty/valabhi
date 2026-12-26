@@ -1,0 +1,113 @@
+{
+    "id": "18cb4af1-bce1-4e63-875b-20a91aa293f1",
+    "title": "Saraswati, January 1905",
+    "language": "hi-IN",
+    "contentType": "PRINTED",
+    "style": "FAITHFUL",
+    "createdAt": "2026-12-26T15:12:15Z",
+    "creator": "",
+    "date": "",
+    "rights": "Published 1905. Believed to be in the public domain.",
+    "notes": "",
+    "pages": [
+        {
+            "number": 1,
+            "image": "pages/page_001.jpg",
+            "sha256": "fd7e42ef4c7587448a379917da6b1cf23b8c8e10192b509319378529cc0c636b",
+            "width": 1281,
+            "height": 1769,
+            "bytes": 464335
+        },
+        {
+            "number": 2,
+            "image": "pages/page_002.jpg",
+            "sha256": "c2629b8f4ea9c07e6ce34932e3b92d54fe92401a5e24e42025a5c850bfb8991b",
+            "width": 1306,
+            "height": 1790,
+            "bytes": 473808
+        },
+        {
+            "number": 3,
+            "image": "pages/page_003.jpg",
+            "sha256": "b151abfbe40e34bd0c7b4c5828f0e15d7a059522b1cf681b711af7665422e74d",
+            "width": 1329,
+            "height": 1809,
+            "bytes": 532974
+        },
+        {
+            "number": 4,
+            "image": "pages/page_004.jpg",
+            "sha256": "6c3860d44553bd478b638945fdb987e754589200502962147f08293da5e167dd",
+            "width": 1333,
+            "height": 1792,
+            "bytes": 574642
+        },
+        {
+            "number": 5,
+            "image": "pages/page_005.jpg",
+            "sha256": "9277041e1e85c700e0953fb7fceb39ff68746372b69ccd1db4809f764039b261",
+            "width": 1333,
+            "height": 1792,
+            "bytes": 524385
+        }
+    ],
+    "status": "READY",
+    "error": null,
+    "run": 1,
+    "batches": [
+        {
+            "first": 1,
+            "count": 5,
+            "jobId": "01a2b2e8-ded6-7218-bda1-e89e84180b61",
+            "done": true,
+            "attempt": 1
+        }
+    ],
+    "translatedPages": 5,
+    "history": [
+        {
+            "at": "2026-12-26T15:12:15Z",
+            "what": "Scanned 5 pages"
+        },
+        {
+            "at": "2026-12-26T15:12:30Z",
+            "what": "Catalogue entry drafted by Sarvam 105B"
+        },
+        {
+            "at": "2026-12-26T15:12:30Z",
+            "what": "Read and ready"
+        }
+    ],
+    "draft": {
+        "title": {
+            "value": "Saraswati",
+            "quote": "सरस्वती",
+            "page": 1,
+            "found": true
+        },
+        "creator": {
+            "value": "Pandit Mahavir Prasad Dwivedi",
+            "quote": "पण्डित महावीरप्रसाद द्विवेदी",
+            "page": 1,
+            "found": true
+        },
+        "date": {
+            "value": "January 1905",
+            "quote": "जनवरी, १६०५",
+            "page": 2,
+            "found": true
+        },
+        "kind": "Periodical",
+        "subjects": [
+            "Hindi literature",
+            "Biographies",
+            "Japanese culture",
+            "Science"
+        ],
+        "summary": "This issue contains biographical and travel articles, including profiles of P. C. Ray and Maulana Altaf Husain Haali, a biography of Maharaja Raghuraj Singh, and descriptions of Japanese women and culture."
+    },
+    "catalogued": false,
+    "kind": "",
+    "subjects": [],
+    "source": "https://archive.org/details/dli.ministry.06164 (National Library of India copy)"
+}

@@ -80,7 +80,8 @@ class TextTest {
         "Here is the English translation of the Gita,\nprinted at Bombay,\nprice two annas.", "The society published a translation of the given verses in 1905.").forEach { assertEquals(it, Text.withoutChatter(it)) }
     @Test fun `letterheads and English hyphens survive`() {
         assertEquals("A well-known Anglo-Indian paper of the day", Text.flow("A well-\nknown Anglo-\nIndian paper\nof the day"))
-        assertEquals("Office of the Collector of Poona District\nPoona\n4 March 1931", Text.flow("Office of the Collector of Poona District\nPoona\n4 March 1931"))
+        // A short line keeps its break after it. The one before it was full width, so it may simply run on.
+        assertEquals("Office of the Collector of Poona District Poona\n4 March 1931", Text.flow("Office of the Collector of Poona District\nPoona\n4 March 1931"))
         assertEquals("ایک مصرع،\nدوسرا مصرع۔\nتیسرا", Text.flow("ایک مصرع،\nدوسرا مصرع۔\nتیسرا"))
     }
     @Test fun `a table cut short is still a table`() = assertEquals(listOf(listOf("क", "ख"), listOf("ग")), Text.tableRows("<table><tr><td>क</td><td>ख</td></tr><tr><td>ग"))

@@ -1,0 +1,58 @@
+{
+    "number": 2,
+    "blocks": [
+        {
+            "id": "p2-b1",
+            "tag": "headline",
+            "text": "॥ শ্রী ॥",
+            "box": [
+                0.418018,
+                0.15703703,
+                0.5765766,
+                0.20703703
+            ],
+            "english": "॥ Shri ॥",
+            "translationFailed": false
+        },
+        {
+            "id": "p2-b2",
+            "tag": "paragraph",
+            "text": ", श्री तुकाराम महाराज यांचे अभंग.",
+            "box": [
+                0.097897895,
+                0.27,
+                0.86546546,
+                0.3237037
+            ],
+            "english": ", The Abhangs of Shri Tukaram Maharaj.",
+            "translationFailed": false
+        },
+        {
+            "id": "p2-b3",
+            "tag": "paragraph",
+            "text": "इंदुप्रकाश छापखान्याचे मालक यांणीं प्रती,\nतळेगांव, देहू, पंढरपूर, कडुस येथील मिळवून,\nशोध करून हल्लीं ग्रंथ छापला तो आह्मीं स्वतः:\nदेहू मुक्कामीं पाहिला तोशुद्ध आहे. सर्वांनीं घेण्या-\nस योग्य आहे. मिति फाल्गुन वद्य ५ शके १७९०\nविभवनामंसंवत्सरे.",
+            "box": [
+                0.0132132135,
+                0.3611111,
+                0.984985,
+                0.70296293
+            ],
+            "english": "The owner of Induprakash printing press, having obtained copies from Talegaon, Dehu, Pandharpur, and Kadus, and after conducting research, has now published the book. We ourselves have seen it in Dehu, and it is considered pure and suitable for everyone to acquire. \nDate: Falgun Vadya 5, Shaka 1790\nIn the year of the glorious name.",
+            "translationFailed": false
+        },
+        {
+            "id": "p2-b4",
+            "tag": "paragraph",
+            "text": "• सही भाऊरामचंद्र काटकर सोलापुरकर,\nदस्तुरखुद्द.",
+            "box": [
+                0.04804805,
+                0.7211111,
+                0.9657658,
+                0.83185184
+            ],
+            "english": "• The correct translation is: Bhau Ramchandra Katkar, a resident of Solapur,\nby himself.",
+            "translationFailed": false
+        }
+    ],
+    "failed": false
+}

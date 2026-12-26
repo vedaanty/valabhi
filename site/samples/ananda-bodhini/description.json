@@ -1,0 +1,92 @@
+{
+    "id": "15b0be13-e158-4a07-8063-544ca0dece5e",
+    "title": "Ananda Bodhini, July 1920",
+    "creator": "",
+    "date": "",
+    "language": "Tamil",
+    "languageCode": "ta-IN",
+    "rights": "Published 1920. Marked public domain by the uploader.",
+    "notes": "",
+    "scannedAt": "2026-12-26T15:13:12Z",
+    "pages": [
+        {
+            "number": 1,
+            "image": "pages/page_001.jpg",
+            "sha256": "cc1a9e4a374096449b565ce9e23a67765efa5a78084b58305465aa6a73870a57",
+            "width": 1275,
+            "height": 2124,
+            "bytes": 371268
+        },
+        {
+            "number": 2,
+            "image": "pages/page_002.jpg",
+            "sha256": "483169ea9d12db9369cf0ea2bb3f9fbdf9f7c949634ef8c1e8114ade26f089a9",
+            "width": 1306,
+            "height": 1969,
+            "bytes": 504053
+        },
+        {
+            "number": 3,
+            "image": "pages/page_003.jpg",
+            "sha256": "4eab3650201bedc6ebc9a12e549e9e4e807b270e11ed862674fa68d8a4d7ae3c",
+            "width": 1291,
+            "height": 2117,
+            "bytes": 543535
+        },
+        {
+            "number": 4,
+            "image": "pages/page_004.jpg",
+            "sha256": "b52e5d234ab755bfed4fc2ea7a102af202aa08b79802a7068e3c1e2c3bf262a2",
+            "width": 1296,
+            "height": 2085,
+            "bytes": 529587
+        }
+    ],
+    "history": [
+        {
+            "at": "2026-12-26T15:13:12Z",
+            "what": "Scanned 4 pages"
+        },
+        {
+            "at": "2026-12-26T15:15:59Z",
+            "what": "Catalogue entry drafted by Sarvam 105B"
+        },
+        {
+            "at": "2026-12-26T15:15:59Z",
+            "what": "Read and ready"
+        }
+    ],
+    "kind": "",
+    "subjects": [],
+    "source": "https://archive.org/details/AnandaBodhini",
+    "checkedByPerson": false,
+    "uncheckedDraft": {
+        "title": {
+            "value": "Aananthabodhini",
+            "quote": "ஆனந்தபோதினி",
+            "page": 1,
+            "found": true
+        },
+        "creator": {
+            "value": "N. Muniswami Mudaliar",
+            "quote": "N. MUNISAWMI MUDALIAR",
+            "page": 4,
+            "found": true
+        },
+        "date": {
+            "value": "16 July 1920",
+            "quote": "16 ஜூலை 1920",
+            "page": 0,
+            "found": false
+        },
+        "kind": "Periodical",
+        "subjects": [
+            "Tamil periodical",
+            "Hindu almanac",
+            "Subscription appeal",
+            "Religious essays",
+            "Madras press"
+        ],
+        "summary": "A Tamil religious and literary monthly magazine's fifth-anniversary editorial, subscription appeal, and a Hindu almanac for August 1920."
+    }
+}

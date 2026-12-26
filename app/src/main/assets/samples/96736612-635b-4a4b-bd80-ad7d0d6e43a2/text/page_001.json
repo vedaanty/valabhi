@@ -1,0 +1,214 @@
+{
+    "number": 1,
+    "blocks": [
+        {
+            "id": "p1-b1",
+            "tag": "header",
+            "text": "Tukārāma,\n\"\n:",
+            "box": [
+                0.13268411,
+                0.005185185,
+                0.49178332,
+                0.10037037
+            ],
+            "english": "Tukārāma,\n\"\n:",
+            "translationFailed": false
+        },
+        {
+            "id": "p1-b2",
+            "tag": "paragraph",
+            "text": "तुकारामबाबाच्या अभंगांची गाथा.",
+            "box": [
+                0.11807669,
+                0.11814815,
+                0.89044434,
+                0.16703704
+            ],
+            "english": "The collection of abhangs of Tukaram Baba.",
+            "translationFailed": false
+        },
+        {
+            "id": "p1-b3",
+            "tag": "paragraph",
+            "text": "विष्णु परशुराम शास्त्री पंडित\nयांनीं\nशंकर पांडुरंग पंडित, एम. ए.\n\"दक्षिणाप्रैज\" कमिटीचे चिटणीस\n.. यांच्या साह्यानें\nशुद्ध करून\nछापण्याकरितां तयार केली.",
+            "box": [
+                0.247042,
+                0.2144037,
+                0.7533171,
+                0.5268593
+            ],
+            "english": "Vishnu Parshuram Shastri Pandit, with the help of Shankar Pandurang Pandit, M.A., Secretary of the \"Dakshinaprajay\" Committee, has prepared it for printing after revising it.",
+            "translationFailed": false
+        },
+        {
+            "id": "p1-b4",
+            "tag": "paragraph",
+            "text": "V. 1",
+            "box": [
+                0.10712112,
+                0.46666667,
+                0.21789409,
+                0.52185184
+            ],
+            "english": "V. 1",
+            "translationFailed": false
+        },
+        {
+            "id": "p1-b5",
+            "tag": "paragraph",
+            "text": "ती",
+            "box": [
+                0.46632987,
+                0.5359111,
+                0.5212538,
+                0.5625963
+            ],
+            "english": "She",
+            "translationFailed": false
+        },
+        {
+            "id": "p1-b6",
+            "tag": "paragraph",
+            "text": ", दोन भागांत छापून प्रसिद्ध होईल.",
+            "box": [
+                0.20206939,
+                0.5781481,
+                0.7297626,
+                0.6151852
+            ],
+            "english": "It will be published in two parts.",
+            "translationFailed": false
+        },
+        {
+            "id": "p1-b7",
+            "tag": "paragraph",
+            "text": "भाग १ ला.",
+            "box": [
+                0.3621424,
+                0.64,
+                0.6171637,
+                0.6751852
+            ],
+            "english": "Part 1.",
+            "translationFailed": false
+        },
+        {
+            "id": "p1-b8",
+            "tag": "paragraph",
+            "text": "(यांत तुकारामबावाचें चरित्र, ज्या अस्सळ प्रतींवरून ही प्रत छापिली त्यांची हकीकत, व १२४७ अभंग आहेत.)",
+            "box": [
+                0.020693853,
+                0.6951852,
+                0.9640901,
+                0.7218518
+            ],
+            "english": "(This includes Tukaram's life, the story of the manuscripts from which the work was copied, and the 1247 abhangs.)",
+            "translationFailed": false
+        },
+        {
+            "id": "p1-b9",
+            "tag": "paragraph",
+            "text": "मुंबईत",
+            "box": [
+                0.43639684,
+                0.72814816,
+                0.5356056,
+                0.7688889
+            ],
+            "english": "In Mumbai",
+            "translationFailed": false
+        },
+        {
+            "id": "p1-b10",
+            "tag": "paragraph",
+            "text": "इंदुप्रकाशाच्या मालकांनीं",
+            "box": [
+                0.33779672,
+                0.77555555,
+                0.63177115,
+                0.8059259
+            ],
+            "english": "The owners of Indu Prakash",
+            "translationFailed": false
+        },
+        {
+            "id": "p1-b11",
+            "tag": "paragraph",
+            "text": "नामदार मुंबई सरकारच्या आश्रयानें",
+            "box": [
+                0.19293974,
+                0.81333333,
+                0.7778454,
+                0.84962964
+            ],
+            "english": "Under the aegis of the Government of Mumbai",
+            "translationFailed": false
+        },
+        {
+            "id": "p1-b12",
+            "tag": "paragraph",
+            "text": "छापून प्रसिद्ध केली.",
+            "box": [
+                0.36518565,
+                0.86444443,
+                0.60012174,
+                0.89185184
+            ],
+            "english": "It was published and made famous.",
+            "translationFailed": false
+        },
+        {
+            "id": "p1-b13",
+            "tag": "paragraph",
+            "text": "1869",
+            "box": [
+                0.059646986,
+                0.897037,
+                0.19415703,
+                0.9525926
+            ],
+            "english": "1869",
+            "translationFailed": false
+        },
+        {
+            "id": "p1-b14",
+            "tag": "paragraph",
+            "text": "(सन १८६७ च्या २५ व्या आक्टाप्रमाणें हक्क ठेवला आहे.)",
+            "box": [
+                0.22580644,
+                0.9014815,
+                0.7334145,
+                0.9303704
+            ],
+            "english": "(It is copyrighted 25 October 1867.)",
+            "translationFailed": false
+        },
+        {
+            "id": "p1-b15",
+            "tag": "paragraph",
+            "text": "शके १७९१ शुक्लनाम संवत्सरे.",
+            "box": [
+                0.34814364,
+                0.9444444,
+                0.6171637,
+                0.9674074
+            ],
+            "english": "In the year 1791 of the Shukla Nam Era.",
+            "translationFailed": false
+        },
+        {
+            "id": "p1-b16",
+            "tag": "paragraph",
+            "text": "सन १८६१ इसवी०",
+            "box": [
+                0.38648814,
+                0.97925925,
+                0.8064516,
+                0.99925923
+            ],
+            "english": "The year is 1861.",
+            "translationFailed": false
+        }
+    ],
+    "failed": false
+}
