@@ -86,7 +86,7 @@ Background: [Jain councils](https://en.wikipedia.org/wiki/Jain_councils),
 - **In a browser:** [open the finished archives](https://vedaanty.github.io/valabhi/#samples).
 
 ## What to know
-- It has been tested on emulators with Android 13 and 17. Handwriting has not been tested.
+- It has been tested on a physical Android phone, and on emulators with Android 13 and 17. Handwriting has not been tested.
 - The English is made by machine and can be wrong. The scan is always shown beside it.
 - [Review findings and open risks](https://github.com/vedaanty/valabhi/issues/1)
 
