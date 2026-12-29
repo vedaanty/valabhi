@@ -8,7 +8,7 @@ or have it read aloud.
 
 Built for the Open Initiative track of the Sarvam Year-End Hackathon.
 
-**[Website](https://vedaanty.github.io/valabhi/)** · **[2-minute video](https://vedaanty.github.io/valabhi/#video)** · **[Download for Android](https://github.com/vedaanty/valabhi/releases/latest/download/valabhi.apk)**
+**[Website](https://vedaanty.github.io/valabhi/)** · **[2-minute video](https://youtu.be/5PGRHCyBNTE)** · **[Download for Android](https://github.com/vedaanty/valabhi/releases/latest/download/valabhi.apk)**
 
 <img src="site/img/scan.webp" width="200" alt="A new record: one page photographed, Hindi chosen"> <img src="site/img/listen.webp" width="200" alt="A passage outlined on the scan while it is read aloud"> <img src="site/img/search.webp" width="200" alt="An English search finding a Hindi page"> <img src="site/img/catalogue.webp" width="200" alt="A catalogue draft warning about a misread year">
 
