@@ -102,3 +102,5 @@ No login or account needed.
 ### Good to know
 - Scanning needs an internet connection. Each phone can read about 12 new pages a day, and there is a shared daily limit. The three included records always work.
 - Scanned pages are sent to Sarvam to be read, so please do not scan anything private.
+
+To build it yourself, see [docs/building.md](docs/building.md).
