@@ -10,17 +10,15 @@ android {
         applicationId = "dev.valabhi.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
     }
     buildFeatures { compose = true; buildConfig = true }
     buildTypes {
         debug { buildConfigField("String", "SERVER", "\"${providers.gradleProperty("valabhi.debugServer").getOrElse("http://10.0.2.2:8787")}\"") }
         release {
             buildConfigField("String", "SERVER", "\"${providers.gradleProperty("valabhi.server").getOrElse("https://valabhi.invalid")}\"")
-            isMinifyEnabled = true
-            isShrinkResources = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            isMinifyEnabled = false // shrinking broke the document scanner (gotcha-0005)
             // Hackathon builds are signed with the local debug key; a store release needs its own.
             signingConfig = signingConfigs.getByName("debug")
         }

@@ -7,3 +7,4 @@
 - [gotcha-0002](gotchas/0002-producestate-key.md) produceState keeps old values when keys change
 - [gotcha-0003](gotchas/0003-short-lines-translate-badly.md) Translate short lines together
 - [gotcha-0004](gotchas/0004-abbreviations-invented.md) Never translate lone letters; refuse overlong replies
+- [gotcha-0005](gotchas/0005-shrinking-breaks-scanner.md) Release shrinking breaks the scanner; test the release build

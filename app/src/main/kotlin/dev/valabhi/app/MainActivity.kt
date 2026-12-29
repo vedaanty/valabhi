@@ -78,14 +78,16 @@ private fun Screens(archive: Archive) {
             if (uris.isNotEmpty()) take { Pages.images(context, uris) }
         }
     }
-    fun scan() {
+    fun noScanner() { scope.launch { snack.showSnackbar("This phone cannot open the scanner. Import photos instead.") } }
+    fun scan() = try {
         // BASE mode crops and straightens only: no filters, nothing erased (adr-0003).
         val options = GmsDocumentScannerOptions.Builder().setScannerMode(GmsDocumentScannerOptions.SCANNER_MODE_BASE)
             .setGalleryImportAllowed(true).setPageLimit(MAX_PAGES).setResultFormats(GmsDocumentScannerOptions.RESULT_FORMAT_JPEG).build()
         GmsDocumentScanning.getClient(options).getStartScanIntent(context as Activity)
             .addOnSuccessListener { scanner.launch(IntentSenderRequest.Builder(it).build()) }
-            .addOnFailureListener { scope.launch { snack.showSnackbar("This phone cannot open the scanner. Import photos instead.") } }
-    }
+            .addOnFailureListener { noScanner() }
+        Unit
+    } catch (_: RuntimeException) { noScanner() }
 
     Box(Modifier.fillMaxSize()) {
         NavHost(nav, startDestination = "home") {
