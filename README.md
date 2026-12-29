@@ -2,14 +2,35 @@
 
 **India's paper records, saved and readable. A low-cost archive on a phone.**
 
-Photograph a paper record. Valabhi keeps the scan, makes it searchable, translates it to English,
-reads it aloud on request, and exports files that open without the app.
+Valabhi is an Android app for scanning old paper records. Point your phone at a page. The app
+straightens the scan, saves it, reads the text, and translates it into English. Then you can search it
+or have it read aloud.
 
 Built for the Open Initiative track of the Sarvam Year-End Hackathon.
 
-**[Website and finished archives](https://vedaanty.github.io/valabhi/)** · **[Download for Android](https://github.com/vedaanty/valabhi/releases/latest/download/valabhi.apk)**
+**[Website](https://vedaanty.github.io/valabhi/)** · **[2-minute video](https://vedaanty.github.io/valabhi/#video)** · **[Download for Android](https://github.com/vedaanty/valabhi/releases/latest/download/valabhi.apk)**
 
-<img src="site/img/home.webp" width="200" alt="The collection"> <img src="site/img/listen.webp" width="200" alt="A passage outlined on the scan while it is read aloud"> <img src="site/img/search.webp" width="200" alt="An English search finding a Hindi page"> <img src="site/img/catalogue.webp" width="200" alt="A catalogue draft warning about a misread year">
+<img src="site/img/scan.webp" width="200" alt="A new record: one page photographed, Hindi chosen"> <img src="site/img/listen.webp" width="200" alt="A passage outlined on the scan while it is read aloud"> <img src="site/img/search.webp" width="200" alt="An English search finding a Hindi page"> <img src="site/img/catalogue.webp" width="200" alt="A catalogue draft warning about a misread year">
+
+## How it works
+1. **Scan.** Photograph a page with your phone, or import photos or a PDF, and choose its language. The app crops and straightens the page and never retouches it.
+2. **Read and listen.** In about half a minute the text appears under the scan, in the original language and in English. Tap Listen and each passage is outlined on the page as it is read aloud.
+3. **Search.** Look for a word in English or the original language, across every page you have saved.
+4. **Check the catalogue entry.** The app drafts the title, creator, date and subjects and shows the words it relied on. You compare them with the scan and approve.
+5. **Export.** Save the record as a folder or a searchable PDF: the scans, the text, the English, any audio you made, and the catalogue entry. It opens without the app.
+
+## How an archive could use it
+Picture a town library with a cupboard of old Marathi magazines, one librarian and no scanner.
+
+- The librarian photographs an issue page by page with their own phone, up to 25 pages to a record.
+- The app reads and translates it while they fetch the next one.
+- They compare the drafted title, editor and date with the cover, correct them, and approve. The library now has a catalogue.
+- A student who does not read Marathi asks about a flood. The librarian searches "flood", opens the page, and shows the scan with the English under it. A reader who cannot see the page can listen.
+- They export each issue to the library's computer and a spare drive. If the paper is lost, the record is not.
+
+Reading and translating 200 pages this way would cost about Rs 900 at Sarvam's list prices.
+
+## Sarvam products used
 
 | Step | Sarvam product |
 |---|---|
