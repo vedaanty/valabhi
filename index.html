@@ -25,6 +25,9 @@ section{padding:3.2rem 0;border-top:1px solid var(--line)}
 .scroll{overflow-x:auto}table{border-collapse:collapse;min-width:26rem}td,th{text-align:left;padding:.6rem 1.4rem .6rem 0;border-bottom:1px solid var(--line)}
 footer{padding-top:2rem;padding-bottom:3rem;color:var(--soft);font-size:.96rem;border-top:1px solid var(--line)}
 @media(max-width:760px){.hero{grid-template-columns:1fr;gap:2rem}.hero figure{max-width:22rem}}
+.steps{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1.8rem}.steps img{width:100%;height:auto;border-radius:20px;border:1px solid var(--line);display:block;margin-bottom:1rem}.steps p{font-size:1rem;color:var(--soft);margin:0}.after{margin-top:2rem}
+.days{padding-left:1.3rem;max-width:64ch}.days li{margin-bottom:.8rem;padding-left:.3rem}
+video{width:100%;height:auto;display:block;border-radius:14px;background:#120e0b}
 </style>
 </head>
 <body>
@@ -33,8 +36,8 @@ footer{padding-top:2rem;padding-bottom:3rem;color:var(--soft);font-size:.96rem;b
 <div class="hero">
 <div>
 <h1>This page has survived since 1869. It will not survive for ever.</h1>
-<p class="lede">Valabhi turns an Android phone into a low-cost archive for India's paper records. Photograph a page, and it is kept, searchable, readable in English, and read aloud.</p>
-<p><a class="go" href="https://github.com/vedaanty/valabhi/releases/latest/download/valabhi.apk">Download for Android</a><a class="go quiet" href="#samples">Open a finished archive</a></p>
+<p class="lede">Valabhi is an Android app for scanning old paper records. Point your phone at a page. The app straightens the scan, saves it, reads the text, and translates it into English. Then you can search it or have it read aloud.</p>
+<p><a class="go" href="https://github.com/vedaanty/valabhi/releases/latest/download/valabhi.apk">Download for Android</a><a class="go quiet" href="#video">Watch the video</a></p>
 <p>No account or key needed. Android 8 or newer.</p>
 </div>
 <figure><img src="img/tukaram.webp" width="900" height="1479" alt="Title page of an 1869 Marathi edition of Tukaram's poems, dotted with small holes"><figcaption>Title page of Tukaram's collected poems, Bombay, 1869. The small holes look like insect damage.</figcaption></figure>
@@ -46,14 +49,33 @@ footer{padding-top:2rem;padding-bottom:3rem;color:var(--soft);font-size:.96rem;b
 <p>Even a scanned page stays shut to most people. It cannot be searched. It is no help to someone who does not read that language, or who cannot see the page.</p>
 </section>
 
-<section>
-<h2>What the app does</h2>
-<div class="shots">
-<figure><img src="img/home.webp" width="540" height="1140" alt="The collection: a search box, three saved records and a Scan a record button"><figcaption>Every record in one place, on the phone.</figcaption></figure>
-<figure><img src="img/listen.webp" width="540" height="1140" alt="A 1905 Hindi magazine page being read aloud, with the passage outlined on the scan and its English text below"><figcaption>Each passage is shown on the scan as it is read aloud.</figcaption></figure>
-<figure><img src="img/search.webp" width="540" height="1140" alt="A search for Vesuvius finding a page in the Hindi magazine"><figcaption>An English search finds a page printed in Hindi.</figcaption></figure>
-<figure><img src="img/catalogue.webp" width="540" height="1140" alt="A drafted catalogue entry, warning that the date reads 1605, an unlikely year"><figcaption>The catalogue draft shows its evidence. Here it warns that 1905 was read as 1605.</figcaption></figure>
-</div>
+<section id="how">
+<h2>How it works</h2>
+<ol class="steps">
+<li><img src="img/scan.webp" width="540" height="1140" alt="The New record screen, with one page photographed and Hindi chosen as its language"><h3>1. Scan</h3><p>Photograph a page with your phone, or import photos or a PDF. Choose its language. The app crops and straightens the page and never retouches it.</p></li>
+<li><img src="img/listen.webp" width="540" height="1140" alt="A 1905 Hindi page with a passage about Professor Ray outlined on the scan, and its English text below"><h3>2. Read and listen</h3><p>In about half a minute, the text appears under the scan, in the original language and in English. Tap Listen and each passage is outlined on the page as it is read aloud.</p></li>
+<li><img src="img/search.webp" width="540" height="1140" alt="A search for Vesuvius finding a page in the Hindi magazine"><h3>3. Search</h3><p>Look for a word in English or the original language, across every page you have saved. Here, “Vesuvius” finds a page printed in Hindi.</p></li>
+<li><img src="img/catalogue.webp" width="540" height="1140" alt="A drafted catalogue entry, warning that the date reads 1605, an unlikely year"><h3>4. Check the catalogue entry</h3><p>The app drafts the title, creator, date and subjects, and shows the words it relied on. You compare them with the scan and approve. Here it warns that 1905 was read as 1605.</p></li>
+</ol>
+<p class="after"><strong>5. Export.</strong> Save the finished record as a folder or a searchable PDF: the scans, the text, the English, any audio you made, and the catalogue entry. It opens on any computer without the app.</p>
+</section>
+
+<section id="video">
+<h2>See it in two minutes</h2>
+<video controls preload="none" poster="img/poster.jpg" width="1920" height="1080"><source src="demo.mp4" type="video/mp4"><track kind="captions" src="demo.vtt" srclang="en" label="English"></video>
+</section>
+
+<section id="example">
+<h2>How an archive could use it</h2>
+<p>Picture a town library with a cupboard of old Marathi magazines. The covers are coming loose, nobody has a full list of what is there, and there is one librarian and no scanner.</p>
+<ol class="days">
+<li><strong>Scan an issue.</strong> The librarian lays it on a table by a window and photographs it page by page with their own phone, up to 25 pages to a record.</li>
+<li><strong>Leave it to read.</strong> The app reads and translates the pages while they fetch the next issue.</li>
+<li><strong>Check the entry.</strong> They compare the drafted title, editor and date with the cover, correct what is wrong, and approve it. The library now has a catalogue.</li>
+<li><strong>Answer a reader.</strong> A student who does not read Marathi asks about a flood. The librarian searches “flood”, opens the page, and shows them the scan with the English under it. A reader who cannot see the page can listen.</li>
+<li><strong>Keep a copy.</strong> They export each issue to the library's computer and a spare drive. If the paper is lost, the record is not.</li>
+</ol>
+<p>Reading and translating 200 pages this way would cost about ₹900 at Sarvam's list prices. The free trial on this page reads about 12 new pages a day on each phone.</p>
 </section>
 
 <section id="samples">
