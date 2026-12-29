@@ -12,6 +12,23 @@ Built for the Open Initiative track of the Sarvam Year-End Hackathon.
 
 <img src="site/img/scan.webp" width="200" alt="A new record: one page photographed, Hindi chosen"> <img src="site/img/listen.webp" width="200" alt="A passage outlined on the scan while it is read aloud"> <img src="site/img/search.webp" width="200" alt="An English search finding a Hindi page"> <img src="site/img/catalogue.webp" width="200" alt="A catalogue draft warning about a misread year">
 
+## Why this matters
+
+I care about Indian history surviving, and about who gets to read it. It is written in dozens of
+languages and scripts, on paper that is wearing out. When a register or a magazine goes, there is
+often no second copy. I think India's history should be preserved by Indian AI, built for Indian
+languages, with the finished archive in the hands of the people who kept the paper safe.
+
+Samridhi Seth and Mansha Sharma make the wider case in Swarajya:
+[India Could End Up Paying Foreign AI Firms To Read Its Own Archives](https://swarajyamag.com/commentary/india-could-end-up-paying-foreign-ai-firms-to-read-its-own-archives)
+(September 2026). They warn that archives may decay before they are digitised, that Indian researchers
+may one day buy access to their own heritage, and that Indian languages together make up under 1 per
+cent of major web datasets. They ask for state and regional archives to be made machine-readable
+before they deteriorate. In their words, "A sovereign AI ecosystem needs Indian compute, Indian models
+and Indian knowledge."
+
+Valabhi is a small, working answer to that last part.
+
 ## How it works
 1. **Scan.** Photograph a page with your phone, or import photos or a PDF, and choose its language. The app crops and straightens the page and never retouches it.
 2. **Read and listen.** In about half a minute the text appears under the scan, in the original language and in English. Tap Listen and each passage is outlined on the page as it is read aloud.
@@ -39,26 +56,9 @@ Reading and translating 200 pages this way would cost about Rs 900 at Sarvam's l
 | Draft a catalogue entry for a person to approve | Sarvam 105B |
 | Read aloud on request, in 10 Indian languages and English | Bulbul |
 
-## Why this matters
-
-I care about Indian history surviving, and about who gets to read it. It is written in dozens of
-languages and scripts, on paper that is wearing out. When a register or a magazine goes, there is
-often no second copy. I think India's history should be preserved by Indian AI, built for Indian
-languages, with the finished archive in the hands of the people who kept the paper safe.
-
-Samridhi Seth and Mansha Sharma make the wider case in Swarajya:
-[India Could End Up Paying Foreign AI Firms To Read Its Own Archives](https://swarajyamag.com/commentary/india-could-end-up-paying-foreign-ai-firms-to-read-its-own-archives)
-(September 2026). They warn that archives may decay before they are digitised, that Indian researchers
-may one day buy access to their own heritage, and that Indian languages together make up under 1 per
-cent of major web datasets. They ask for state and regional archives to be made machine-readable
-before they deteriorate. In their words, "A sovereign AI ecosystem needs Indian compute, Indian models
-and Indian knowledge."
-
-Valabhi is a small, working answer to that last part.
-
 ## To the team at Sarvam
 
-Please read that article. You have already built the hard part: models that can read a 1905 Hindi
+Please read the Swarajya article above. You have already built the hard part: models that can read a 1905 Hindi
 magazine and an 1869 Marathi book. Here is what would put them to work for every small archive in India:
 
 1. **An archive programme.** Free or at-cost reading for public libraries, trusts and local archives.
