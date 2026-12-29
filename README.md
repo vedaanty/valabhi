@@ -82,27 +82,23 @@ Background: [Jain councils](https://en.wikipedia.org/wiki/Jain_councils),
 [Devardhigani Kshamashraman](https://en.wikipedia.org/wiki/Devardhigani_Kshamashraman).
 
 ## Try it
-- **On a phone:** [download the app](https://github.com/vedaanty/valabhi/releases/latest/download/valabhi.apk) (Android 8 or newer). It needs no account or key. Three finished records are included, and each phone can read about 12 new pages a day.
-- **In a browser:** [open the finished archives](https://vedaanty.github.io/valabhi/#samples).
+No login or account needed.
 
-## What to know
-- It has been tested on a physical Android phone, and on emulators with Android 13 and 17. Handwriting has not been tested.
-- The English is made by machine and can be wrong. The scan is always shown beside it.
-- [Review findings and open risks](https://github.com/vedaanty/valabhi/issues/1)
+### On an Android phone (Android 8 or newer)
+1. Open [the website](https://vedaanty.github.io/valabhi/) and tap **Download for Android**, or [download the app directly](https://github.com/vedaanty/valabhi/releases/latest/download/valabhi.apk).
+2. Open the downloaded file. If Android asks, allow your browser to install apps. The app is not on the Play Store, so you may also see a safety warning; choose to install anyway.
+3. Open Valabhi. Three finished records are already there.
 
-## Run it
-You need a JDK (17 or newer), the Android SDK, Node.js and a Sarvam API key.
+### Quick tour (about 2 minutes)
+1. Open **Saraswati, January 1905**, go to page 2 and tap **Listen**. Each passage is outlined on the scan as it is read aloud. Switch between Hindi and English above the text.
+2. Go back and search for "Vesuvius". It finds a page printed in Hindi.
+3. In the same record, open **A catalogue entry is drafted. Check it.** The app warns that the year 1905 was read as 1605.
+4. Tap **Scan a record** and photograph any printed page in an Indian language, or use **Import photos**. Choose its language and tap **Save and read**. The English usually appears in about half a minute.
+5. When it is ready, open the menu (three dots) and choose **Export archive folder** or **Export searchable PDF**.
 
-1. In `server/`, run `npm install`, put `SARVAM_API_KEY=your_key` in a file called `.dev.vars`, and run `npx wrangler dev`.
-2. In the project folder, run `./gradlew :app:installDebug` with an emulator open. It finds the server on your computer.
+### Without an Android phone
+[Browse three archives exported from the app](https://vedaanty.github.io/valabhi/#samples), with scans, text, English and audio. The demo video is on the same page.
 
-To publish your own copy, run `npx wrangler deploy` and `npx wrangler secret put SARVAM_API_KEY` in `server/`, then set `valabhi.server` in `gradle.properties`.
-
-Tests: `./gradlew :core:test`, and `npm test` in `server/`.
-
-## Read more
-- [Checkpoint 1](docs/checkpoint-1.md): what, who and why
-- [Hackathon design](docs/hackathon.md)
-- [Decisions](docs/decisions/index.md)
-
-`docs/product.md` and `docs/features/` describe the wider idea this grew from, not this build.
+### Good to know
+- Scanning needs an internet connection. Each phone can read about 12 new pages a day, and there is a shared daily limit. The three included records always work.
+- Scanned pages are sent to Sarvam to be read, so please do not scan anything private.
